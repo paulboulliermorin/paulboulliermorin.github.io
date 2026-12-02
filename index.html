@@ -133,6 +133,22 @@
     @keyframes segmente { from { fill: var(--brut); } }
   }
 
+  /* ---------- Mosaïque de résultats (en-tête) ---------- */
+  .mosaique {
+    margin: 0; display: grid; gap: 0.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr);
+    height: clamp(20rem, 38vw, 30rem);
+  }
+  .mosaique a { position: relative; display: block; overflow: hidden; border-radius: 4px; background: #fff; border: 1px solid var(--filet); }
+  .mosaique .m-grand { grid-column: span 2; }
+  .mosaique img { width: 100%; height: 100%; object-fit: cover; }
+  .mosaique span {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 0.45rem 0.65rem; font-family: var(--titre); font-size: 0.8rem; line-height: 1.3;
+    color: #fff; background: rgba(24, 41, 45, 0.82);
+  }
+  .mosaique a:hover span { background: var(--eau-texte); }
   /* ---------- Sections ---------- */
   section { padding: clamp(2.5rem, 6vw, 4rem) 0; border-top: 1px solid var(--filet); }
   section > h2 {
@@ -247,6 +263,8 @@
     .chaine li + li::after { left: 1.2rem; top: -0.5rem; width: 2px; height: 0.5rem; }
   }
   @media (max-width: 520px) {
+    .mosaique { height: 21rem; }
+    .mosaique span { font-size: 0.7rem; padding: 0.3rem 0.45rem; }
     .parcours li { grid-template-columns: 1fr; gap: 0.15rem; }
   }
 </style>
@@ -274,83 +292,19 @@
       </ul>
     </div>
 
-    <figure class="plan">
-      <svg viewBox="0 0 480 380" role="img" aria-labelledby="plan-titre">
-        <title id="plan-titre">Illustration d'un quartier dont chaque surface est colorée selon sa classe : chaussée, trottoir, toitures, espaces verts, eau</title>
-        <rect width="480" height="380" fill="#E6E9E6"/>
-        <!-- Eau -->
-        <path class="c c-eau" d="M0,338 C110,316 250,362 480,330 L480,380 L0,380 Z"/>
-        <!-- Trottoirs -->
-        <g class="c c-trottoir">
-          <rect x="0" y="141" width="480" height="9"/>
-          <rect x="0" y="184" width="480" height="9"/>
-          <rect x="188" y="0" width="8" height="380"/>
-          <rect x="226" y="0" width="8" height="380"/>
-          <rect x="365" y="184" width="7" height="196"/>
-          <rect x="398" y="184" width="7" height="196"/>
-          <rect x="14" y="276" width="112" height="28"/>
-        </g>
-        <!-- Chaussées et parking -->
-        <g class="c c-chaussee">
-          <rect x="0" y="150" width="480" height="34"/>
-          <rect x="196" y="0" width="30" height="380"/>
-          <rect x="372" y="184" width="26" height="196"/>
-          <rect x="14" y="204" width="112" height="62"/>
-        </g>
-        <g stroke="#F5F7F6" stroke-width="1.5" opacity="0.85">
-          <line x1="28" y1="204" x2="28" y2="226"/><line x1="44" y1="204" x2="44" y2="226"/>
-          <line x1="60" y1="204" x2="60" y2="226"/><line x1="76" y1="204" x2="76" y2="226"/>
-          <line x1="92" y1="204" x2="92" y2="226"/><line x1="108" y1="204" x2="108" y2="226"/>
-          <line x1="28" y1="244" x2="28" y2="266"/><line x1="44" y1="244" x2="44" y2="266"/>
-          <line x1="60" y1="244" x2="60" y2="266"/><line x1="76" y1="244" x2="76" y2="266"/>
-          <line x1="92" y1="244" x2="92" y2="266"/><line x1="108" y1="244" x2="108" y2="266"/>
-          <line x1="0" y1="167" x2="480" y2="167" stroke-dasharray="10 9"/>
-          <line x1="211" y1="0" x2="211" y2="141" stroke-dasharray="10 9"/>
-          <line x1="211" y1="193" x2="211" y2="380" stroke-dasharray="10 9"/>
-        </g>
-        <!-- Toitures en pente -->
-        <g class="c c-toit">
-          <rect x="14" y="16" width="70" height="52"/>
-          <rect x="82" y="78" width="96" height="52"/>
-          <rect x="138" y="204" width="42" height="96"/>
-          <rect x="242" y="270" width="56" height="42"/>
-          <rect x="412" y="204" width="56" height="72"/>
-        </g>
-        <!-- Toitures plates -->
-        <g class="c c-plat">
-          <rect x="96" y="16" width="82" height="50"/>
-          <rect x="384" y="14" width="84" height="56"/>
-          <rect x="242" y="202" width="114" height="58"/>
-        </g>
-        <!-- Toitures végétalisées -->
-        <g class="c c-vert">
-          <rect x="14" y="80" width="56" height="50"/>
-          <rect x="384" y="80" width="84" height="52"/>
-        </g>
-        <!-- Espaces verts -->
-        <g class="c c-vege">
-          <rect x="242" y="10" width="128" height="122" rx="3"/>
-          <rect x="306" y="270" width="50" height="42"/>
-          <rect x="412" y="284" width="56" height="26"/>
-        </g>
-        <!-- Arbres -->
-        <g class="c c-arbre">
-          <circle cx="266" cy="36" r="12"/><circle cx="300" cy="28" r="10"/>
-          <circle cx="342" cy="44" r="13"/><circle cx="276" cy="92" r="11"/>
-          <circle cx="322" cy="106" r="12"/><circle cx="352" cy="84" r="9"/>
-          <circle cx="330" cy="290" r="9"/><circle cx="440" cy="297" r="8"/>
-        </g>
-      </svg>
-      <ul class="legende" aria-label="Légende">
-        <li><i style="background:var(--asphalte)"></i>Chaussée</li>
-        <li><i style="background:var(--gres)"></i>Trottoir</li>
-        <li><i style="background:var(--brique)"></i>Toiture en pente</li>
-        <li><i style="background:var(--toit-plat)"></i>Toiture plate</li>
-        <li><i style="background:var(--toit-vert)"></i>Toiture végétalisée</li>
-        <li><i style="background:var(--vegetal)"></i>Espace vert</li>
-        <li><i style="background:var(--eau)"></i>Eau</li>
-      </ul>
-      <figcaption>Un quartier vu par un modèle de segmentation : chaque surface est reconnue et classée. C'est le point de départ de mon outil de désimperméabilisation.</figcaption>
+    <figure class="mosaique" aria-label="Aperçu de trois projets">
+      <a class="m-grand" href="#projet-setec">
+        <img src="images/setec-quartier-20-classes.jpg" alt="Carte d'un quartier où chaque surface est colorée selon sa classe : toitures, chaussées, trottoirs, stationnement, espaces verts">
+        <span>Surfaces d'un quartier classées automatiquement en 20 classes</span>
+      </a>
+      <a href="#projet-unam">
+        <img src="images/clocher-jumeau.jpg" alt="Modèle numérique maillé d'une église avec son dôme et son clocher">
+        <span>Jumeau numérique d'une église</span>
+      </a>
+      <a href="#projet-brgm">
+        <img src="images/brgm-carte-vignette.jpg" alt="Carte d'endommagement sismique d'une façade en maçonnerie">
+        <span>Endommagement sismique d'une façade</span>
+      </a>
     </figure>
   </header>
 
@@ -360,7 +314,7 @@
     <p class="intro">Six projets menés en stage et en formation, de l'image aérienne à la modélisation sismique. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
 
     <!-- Projet 1 -->
-    <article class="projet">
+    <article class="projet" id="projet-setec">
       <div class="meta">
         <p><strong>Setec Hydratec</strong>Stage de fin d'études, août à décembre 2026</p>
         <ul class="outils"><li>Python</li><li>Deep learning</li><li>Télédétection</li><li>SIG</li><li>LiDAR</li></ul>
@@ -374,9 +328,17 @@
           <li>Un ensemble de réseaux de segmentation sémantique (SegFormer et U-Net) entraîné sur 100 tuiles que j'ai annotées à la main, complété par des modules dédiés à l'eau, à la végétation et aux toitures.</li>
           <li>Correction des ombres en amont, post-traitements géométriques en aval, puis repérage des zones où implanter noues, chaussées réservoirs ou cours végétalisées.</li>
         </ul>
-        <!-- Une fois la question de l'outil réglée avec Setec, tu pourras ajouter ce résultat chiffré, tiré de ton rapport :
-             « Évaluée sur 62 ha jamais vus à l'entraînement, la carte distingue surfaces perméables et imperméables pour 92,2 % des pixels, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA. » -->
-        <p class="resultat">Une analyse chiffrée et reproductible qui remplace le repérage manuel sur vue aérienne, présentée à la direction du groupe.</p>
+        <p class="resultat">Évaluée sur 62 ha jamais vus à l'entraînement, la carte distingue surfaces perméables et imperméables pour 92,2 % des pixels, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et retrouve la surface imperméable totale à 1 % près. Une analyse chiffrée et reproductible qui remplace le repérage manuel sur vue aérienne, présentée à la direction du groupe.</p>
+        <div class="duo duo-moitie">
+          <figure class="media" hidden>
+            <img src="images/setec-toitures.jpg" alt="Vue aérienne d'un quartier de Paris où les toitures sont colorées selon leur type" onload="this.closest('figure').hidden=false">
+            <figcaption>Types de toitures détectés automatiquement sur un quartier de Paris.</figcaption>
+          </figure>
+          <figure class="media" hidden>
+            <img src="images/setec-rue.jpg" alt="Zoom sur une rue classée : chaussée, trottoirs, stationnement et arbres détectés" onload="this.closest('figure').hidden=false">
+            <figcaption>Zoom sur une rue : chaussée, trottoirs, stationnement et arbres.</figcaption>
+          </figure>
+        </div>
         <ol class="chaine" aria-label="Chaîne de traitement de l'outil">
           <li>Orthophotos IGN et LiDAR HD</li>
           <li>Correction des ombres</li>
@@ -413,7 +375,7 @@
     </article>
 
     <!-- Projet 3 -->
-    <article class="projet">
+    <article class="projet" id="projet-unam">
       <div class="meta">
         <p><strong>Institut d'ingénierie de l'UNAM, Mexique</strong>Stage de recherche, master 1, 2024</p>
         <ul class="outils"><li>ANSYS</li><li>AutoCAD</li><li>Jumeau numérique</li><li>Relevé de terrain</li></ul>
@@ -443,7 +405,7 @@
     </article>
 
     <!-- Projet 4 -->
-    <article class="projet">
+    <article class="projet" id="projet-brgm">
       <div class="meta">
         <p><strong>BRGM et LMPS</strong>Stage de recherche, master 2, 2025</p>
         <ul class="outils"><li>Cast3M</li><li>Tremuri</li><li>Python</li><li>Éléments finis</li></ul>
