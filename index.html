@@ -177,6 +177,7 @@
   .duo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1.5rem; }
   .duo .media { margin: 0; }
   .duo-large { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .duo-moitie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .duo-egal { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin: 0 0 2.25rem; }
   .media img { border-radius: 4px; border: 1px solid var(--filet); }
   .media figcaption { font-size: 0.88rem; color: var(--encre-douce); margin-top: 0.5rem; }
@@ -356,7 +357,7 @@
   <!-- ================= PROJETS ================= -->
   <section id="projets" aria-labelledby="projets-titre">
     <h2 id="projets-titre">Projets</h2>
-    <p class="intro">Six projets menés en stage et en formation, de l'image aérienne à la modélisation sismique. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
+    <p class="intro">Six projets menés en stage et en formation, en commençant par les plus proches de ce que je veux faire : l'IA et l'aide à la décision au service de la ville et de l'eau. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
 
     <!-- Projet 1 -->
     <article class="projet">
@@ -390,6 +391,30 @@
     <!-- Projet 2 -->
     <article class="projet">
       <div class="meta">
+        <p><strong>École des Ponts ParisTech, pour le ministère de la Transition écologique</strong>Projet en équipe de quatre, février à juin 2026</p>
+        <ul class="outils"><li>Aide à la décision</li><li>Excel</li><li>Design thinking</li><li>Politiques publiques</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Aider le ministère à choisir les quartiers pavillonnaires à transformer</h3>
+        <p>Avec le programme « Bien Lotis ! », lancé en 2026, le ministère accompagne la transformation de douze quartiers pavillonnaires représentatifs de la diversité française. Il lui fallait un outil pour évaluer et comparer les candidatures des collectivités.</p>
+        <ul>
+          <li>État de l'art sur les enjeux et les typologies du pavillonnaire, nourri d'échanges avec l'OFB, l'ANAH, le PUCA et l'Institut de la transition foncière.</li>
+          <li>Préconisations sur le contenu du dossier de candidature, reprises par le ministère dans le formulaire publié en avril 2026.</li>
+          <li>Conception d'un outil d'aide à la décision sous Excel : grille de saisie, calcul de 11 critères de fragilité et de 8 enjeux de mutation, fiche de synthèse pour le jury et comparateur de candidatures.</li>
+          <li>Démarche itérative : prototype, tests en jouant le rôle de deux communes candidates (40 minutes pour candidater, 30 minutes pour évaluer), améliorations puis notice d'utilisation.</li>
+        </ul>
+        <!-- Si l'outil a bien servi au comité technique après le 30 juin, remplace la phrase ci-dessous par : « Un outil utilisé par le comité technique pour départager les candidatures. » -->
+        <p class="resultat">Un outil conçu pour le comité technique du programme, prêt dès la clôture des candidatures le 30 juin 2026.</p>
+        <figure class="media" hidden>
+          <img src="images/mte-fiche-synthese.jpg" alt="Fiche de synthèse d'une candidature : radar des 11 critères de fragilité et histogramme des enjeux de mutation" onload="this.closest('figure').hidden=false">
+          <figcaption>La fiche de synthèse remise au jury, ici pour une candidature de test : radar des fragilités et enjeux prioritaires.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Projet 3 -->
+    <article class="projet">
+      <div class="meta">
         <p><strong>ENS Paris-Saclay</strong>Bureau d'études de master 1, 2024</p>
         <ul class="outils"><li>Python</li><li>PyTorch</li><li>Computer vision</li></ul>
       </div>
@@ -416,7 +441,7 @@
       </div>
     </article>
 
-    <!-- Projet 3 -->
+    <!-- Projet 4 -->
     <article class="projet">
       <div class="meta">
         <p><strong>Institut d'ingénierie de l'UNAM, Mexique</strong>Stage de recherche, master 1, 2024</p>
@@ -446,7 +471,7 @@
       </div>
     </article>
 
-    <!-- Projet 4 -->
+    <!-- Projet 5 -->
     <article class="projet">
       <div class="meta">
         <p><strong>BRGM et LMPS</strong>Stage de recherche, master 2, 2025</p>
@@ -463,30 +488,16 @@
         </ul>
         <!-- Aligne la mention de l'article avec ton CV : « en préparation » ou « en relecture » -->
         <p class="resultat">Les deux méthodes sont complémentaires : les macro-éléments pour les évaluations globales rapides, les éléments finis pour l'analyse locale et la validation des modèles simplifiés. Article scientifique en cours.</p>
-      </div>
-    </article>
-
-    <!-- Projet 5 -->
-    <article class="projet">
-      <div class="meta">
-        <p><strong>École des Ponts ParisTech, pour le ministère de la Transition écologique</strong>Projet en équipe de quatre, février à juin 2026</p>
-        <ul class="outils"><li>Aide à la décision</li><li>Excel</li><li>Design thinking</li><li>Politiques publiques</li></ul>
-      </div>
-      <div class="corps">
-        <h3>Aider le ministère à choisir les quartiers pavillonnaires à transformer</h3>
-        <p>Avec le programme « Bien Lotis ! », lancé en 2026, le ministère accompagne la transformation de douze quartiers pavillonnaires représentatifs de la diversité française. Il lui fallait un outil pour évaluer et comparer les candidatures des collectivités.</p>
-        <ul>
-          <li>État de l'art sur les enjeux et les typologies du pavillonnaire, nourri d'échanges avec l'OFB, l'ANAH, le PUCA et l'Institut de la transition foncière.</li>
-          <li>Préconisations sur le contenu du dossier de candidature, reprises par le ministère dans le formulaire publié en avril 2026.</li>
-          <li>Conception d'un outil d'aide à la décision sous Excel : grille de saisie, calcul de 11 critères de fragilité et de 8 enjeux de mutation, fiche de synthèse pour le jury et comparateur de candidatures.</li>
-          <li>Démarche itérative : prototype, tests en jouant le rôle de deux communes candidates (40 minutes pour candidater, 30 minutes pour évaluer), améliorations puis notice d'utilisation.</li>
-        </ul>
-        <!-- Si l'outil a bien servi au comité technique après le 30 juin, remplace la phrase ci-dessous par : « Un outil utilisé par le comité technique pour départager les candidatures. » -->
-        <p class="resultat">Un outil conçu pour le comité technique du programme, prêt dès la clôture des candidatures le 30 juin 2026.</p>
-        <figure class="media" hidden>
-          <img src="images/mte-fiche-synthese.jpg" alt="Fiche de synthèse d'une candidature : radar des 11 critères de fragilité et histogramme des enjeux de mutation" onload="this.closest('figure').hidden=false">
-          <figcaption>La fiche de synthèse remise au jury, ici pour une candidature de test : radar des fragilités et enjeux prioritaires.</figcaption>
-        </figure>
+        <div class="duo duo-moitie">
+          <figure class="media" hidden>
+            <img src="images/brgm-endommagement-1.png" alt="Carte d'endommagement de la façade pour 0,7 cm de déplacement : dommages entre les ouvertures" onload="this.closest('figure').hidden=false">
+            <figcaption>Endommagement de la façade sous Cast3M pour 0,7 cm de déplacement : il apparaît entre les ouvertures…</figcaption>
+          </figure>
+          <figure class="media" hidden>
+            <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6 cm de déplacement : fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
+            <figcaption>… puis, à 1,6 cm, des fissures traversent le haut des portes et des fenêtres.</figcaption>
+          </figure>
+        </div>
       </div>
     </article>
 
