@@ -168,8 +168,16 @@
   .resultat { border-left: 3px solid var(--eau); padding-left: 1rem; }
 
   .media { margin: 1.5rem 0 0; }
+  .media.doc { max-width: 15rem; }
+  .media.doc img { box-shadow: 0 1px 2px rgba(24,41,45,.08), 0 6px 18px rgba(24,41,45,.10); }
+  .media.large { max-width: 46rem; margin: 0 0 2.25rem; }
+  .identite { display: flex; align-items: center; gap: clamp(0.9rem, 2vw, 1.4rem); }
+  .identite:has(.portrait:not([hidden])) h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); white-space: nowrap; }
+  .portrait { width: clamp(4.25rem, 8vw, 5.75rem); height: clamp(4.25rem, 8vw, 5.75rem); border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--eau); flex: none; }
   .duo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1.5rem; }
   .duo .media { margin: 0; }
+  .duo-large { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .duo-egal { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin: 0 0 2.25rem; }
   .media img { border-radius: 4px; border: 1px solid var(--filet); }
   .media figcaption { font-size: 0.88rem; color: var(--encre-douce); margin-top: 0.5rem; }
 
@@ -234,6 +242,7 @@
     .engagements { grid-template-columns: 1fr; }
     .chaine { grid-template-columns: 1fr; }
     .duo { grid-template-columns: 1fr; }
+    .duo-egal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .chaine li + li::after { left: 1.2rem; top: -0.5rem; width: 2px; height: 0.5rem; }
   }
   @media (max-width: 520px) {
@@ -247,14 +256,17 @@
   <!-- ================= EN-TÊTE ================= -->
   <header class="entete">
     <div>
-      <h1>Paul Boullier</h1>
+      <div class="identite">
+        <!-- Ajoute ta photo sous images/photo.jpg (format carré conseillé) : elle s'affichera ici -->
+        <img class="portrait" src="images/photo.jpg" alt="Portrait de Paul Boullier" hidden onload="this.hidden=false">
+        <h1>Paul Boullier</h1>
+      </div>
       <p class="role">Ingénieur IA et innovation pour la ville et l'eau</p>
       <p>Je conçois des outils d'intelligence artificielle et de modélisation pour les infrastructures urbaines, et je veux piloter leur déploiement auprès des équipes de terrain.</p>
       <p>Double diplôme ENS Paris-Saclay et École des Ponts ParisTech.</p>
       <p class="dispo">Disponible à partir de janvier 2027.</p>
       <ul class="liens">
         <li><a class="principal" href="mailto:paul.boullier@ens-paris-saclay.fr">M'écrire</a></li>
-        <!-- Remplace l'adresse ci-dessous par celle de ton profil LinkedIn -->
         <li><a href="https://www.linkedin.com/in/paul-boullier-73a86724a/" rel="noopener">LinkedIn</a></li>
         <!-- Dépose ton CV en PDF à côté de ce fichier, sous le nom CV.pdf -->
         <li><a href="CV.pdf" download>Télécharger mon CV</a></li>
@@ -378,23 +390,29 @@
     <!-- Projet 2 -->
     <article class="projet">
       <div class="meta">
-        <p><strong>ENS Paris-Saclay et CentraleSupélec</strong>Projet de master, 2024-2025</p>
+        <p><strong>ENS Paris-Saclay</strong>Bureau d'études de master 1, 2024</p>
         <ul class="outils"><li>Python</li><li>PyTorch</li><li>Computer vision</li></ul>
       </div>
       <div class="corps">
-        <h3>Détecter les fissures du béton par deep learning</h3>
-        <p>L'inspection visuelle des ouvrages est longue et repose sur l'œil de l'expert. L'objectif : repérer automatiquement l'endommagement à partir de simples images.</p>
+        <h3>Détecter les fissures dans la maçonnerie par deep learning</h3>
+        <p>L'inspection visuelle des ouvrages est longue et dépend de l'œil de l'expert. L'objectif : apprendre à un réseau de neurones à distinguer, sur une simple photo, un mur en briques fissuré d'un mur sain.</p>
         <ul>
-          <li>Entraînement d'un réseau de neurones convolutif (CNN) sur des images de bâtiments endommagés.</li>
-          <li>Évaluation et optimisation du modèle pour fiabiliser la détection.</li>
+          <li>Préparation d'un jeu de 856 images de murs en maçonnerie, réparties entre entraînement (600), validation (128) et test (128).</li>
+          <li>Comparaison d'un perceptron multicouche et de réseaux convolutifs (CNN) sous PyTorch, avec réglage des hyperparamètres par recherche en grille.</li>
+          <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) : précision, rappel, F1 et matrices de confusion.</li>
+          <li>Analyse des filtres de convolution appris, dont certains réagissent à des motifs rectilignes proches des fissures.</li>
         </ul>
-        <!-- À compléter : un résultat chiffré si tu l'as (taille du jeu de données, précision obtenue...) -->
-        <p class="resultat">Une brique de vision par ordinateur transposable à l'inspection d'ouvrages par l'image.</p>
-        <!-- Ajoute une image sous images/fissures.jpg : elle s'affichera ici. Sans image, le bloc reste masqué. -->
-        <figure class="media" hidden>
-          <img src="images/fissures.jpg" alt="Fissures détectées automatiquement sur une image de béton" onload="this.closest('figure').hidden=false">
-          <figcaption>Fissures repérées par le modèle sur une image de test.</figcaption>
-        </figure>
+        <p class="resultat">Sur les images de test, la meilleure architecture repère 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
+        <div class="duo duo-large">
+          <figure class="media" hidden>
+            <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques : à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
+            <figcaption>Un mur fissuré et un mur sain du jeu de données (images : Hallee et al., 2021).</figcaption>
+          </figure>
+          <figure class="media" hidden>
+            <img src="images/fissures-confusion.png" alt="Matrice de confusion : 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
+            <figcaption>Matrice de confusion sur les images de test.</figcaption>
+          </figure>
+        </div>
       </div>
     </article>
 
@@ -487,6 +505,12 @@
           <li>Ressource co-signée avec Raphaël Pelenc, auteur du cas d'application.</li>
         </ul>
         <p class="resultat">Publiée sur Eduscol STI, le portail pédagogique de l'Éducation nationale. <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/17800/17800-les-toitures-vegetalisees-des-alliees-pour-les-villes-de-demain-ensps.pdf" rel="noopener">Lire la ressource (PDF)</a></p>
+        <figure class="media doc" hidden>
+          <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/17800/17800-les-toitures-vegetalisees-des-alliees-pour-les-villes-de-demain-ensps.pdf" rel="noopener">
+            <img src="images/toitures-couverture.jpg" alt="Première page de la ressource « Les toitures végétalisées : des alliées pour les villes de demain »" onload="this.closest('figure').hidden=false">
+          </a>
+          <figcaption>Première page de la ressource. Cliquez pour l'ouvrir.</figcaption>
+        </figure>
       </div>
     </article>
 
@@ -514,16 +538,26 @@
   <section id="engagements" aria-labelledby="engagements-titre">
     <h2 id="engagements-titre">Engagements</h2>
     <p class="intro">Organiser, coordonner, représenter : ce que j'ai appris en dehors des cours.</p>
+    <div class="duo duo-egal">
+      <figure class="media" hidden>
+        <img src="images/gala-montage.jpg" alt="Montage de la scène et du matériel son et lumière dans l'atrium de l'ENS Paris-Saclay" onload="this.closest('figure').hidden=false">
+        <figcaption>Gala de l'ENS Paris-Saclay : le montage technique dans l'atrium…</figcaption>
+      </figure>
+      <figure class="media" hidden>
+        <img src="images/gala-soiree.jpg" alt="Concert sur la scène du gala devant le public, dans l'atrium de l'ENS Paris-Saclay" onload="this.closest('figure').hidden=false">
+        <figcaption>… puis la soirée, devant 1 200 participants.</figcaption>
+      </figure>
+    </div>
     <ul class="engagements">
-      <li>
-        <h3>Organisation des InterENS</h3>
-        <p>Événement multisports à Vichy, organisé avec le bureau des sports.</p>
-        <p class="chiffres">800 étudiants de 5 ENS, 3 jours, 60 bénévoles encadrés</p>
-      </li>
       <li>
         <h3>Gala de l'ENS Paris-Saclay</h3>
         <p>Responsable technique au sein de l'équipe organisatrice : scène, sécurité, coordination des prestataires.</p>
         <p class="chiffres">1 200 participants, 90 k€ de budget, équipe de 8</p>
+      </li>
+      <li>
+        <h3>Organisation des InterENS</h3>
+        <p>Événement multisports à Vichy, organisé avec le bureau des sports.</p>
+        <p class="chiffres">800 étudiants de 5 ENS, 3 jours, 60 bénévoles encadrés</p>
       </li>
       <li>
         <h3>Conseil d'administration de l'ENS Paris-Saclay</h3>
