@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Boullier – Projets d'ingénierie</title>
+<meta name="description" content="Portfolio de Paul Boullier, ingénieur ENS Paris-Saclay et École des Ponts ParisTech : IA, eau et infrastructures urbaines.">
+<meta property="og:title" content="Paul Boullier – Projets d'ingénierie">
+<meta property="og:description" content="IA, eau et infrastructures urbaines : mes projets, de la segmentation d'images aériennes à la modélisation sismique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #F5F7F6;
+    --encre: #18292D;
+    --encre-douce: #4A5A5E;
+    --filet: #D5DDDB;
+    --eau: #38A6A5;
+    --eau-texte: #1E6E6E;
+    --asphalte: #5B6470;
+    --gres: #D8C7A3;
+    --brique: #A55D48;
+    --toit-plat: #B9C0C6;
+    --toit-vert: #9BC27E;
+    --vegetal: #5E8F4E;
+    --arbre: #3F6E36;
+
+    --titre: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --texte: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mesure: 68ch;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font-family: var(--texte);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--eau-texte); text-underline-offset: 0.18em; }
+  a:hover { color: var(--encre); }
+  :focus-visible { outline: 3px solid var(--eau); outline-offset: 3px; border-radius: 2px; }
+
+  h1, h2, h3, .titre {
+    font-family: var(--titre);
+    font-stretch: 112%;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  /* ---------- En-tête ---------- */
+  .entete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 4.5rem);
+  }
+  .entete h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+  .entete .role {
+    font-family: var(--titre);
+    font-stretch: 105%;
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    font-weight: 500;
+    color: var(--eau-texte);
+    margin: 0.6rem 0 1.5rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .entete p { margin: 0 0 1rem; max-width: 46ch; }
+  .dispo { color: var(--encre-douce); font-size: 0.98rem; }
+
+  .liens { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; padding: 0; list-style: none; }
+  .liens a {
+    display: inline-block;
+    font-family: var(--titre);
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    padding: 0.62rem 1.05rem;
+    border: 1.5px solid var(--encre);
+    border-radius: 3px;
+    color: var(--encre);
+  }
+  .liens a.principal { background: var(--encre); color: var(--fond); }
+  .liens a:hover { background: var(--eau-texte); border-color: var(--eau-texte); color: #fff; }
+
+  /* ---------- Plan segmenté ---------- */
+  .plan { margin: 0; }
+  .plan svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+  .plan figcaption { font-size: 0.9rem; color: var(--encre-douce); margin-top: 0.9rem; }
+  .legende {
+    display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem;
+    list-style: none; padding: 0; margin: 0.9rem 0 0;
+    font-family: var(--titre); font-size: 0.85rem; color: var(--encre);
+  }
+  .legende li { display: flex; align-items: center; gap: 0.4rem; }
+  .legende i { width: 0.85rem; height: 0.85rem; border-radius: 2px; display: inline-block; }
+
+  /* Chaque classe passe du gris (image brute) à sa couleur (image segmentée) */
+  .c { transition: none; }
+  .c-eau      { fill: var(--eau); }
+  .c-chaussee { fill: var(--asphalte); }
+  .c-trottoir { fill: var(--gres); }
+  .c-toit     { fill: var(--brique); }
+  .c-plat     { fill: var(--toit-plat); }
+  .c-vert     { fill: var(--toit-vert); }
+  .c-vege     { fill: var(--vegetal); }
+  .c-arbre    { fill: var(--arbre); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .c { animation: segmente 0.9s ease-out both; }
+    .c-eau      { --brut: #9AA3A6; animation-delay: 0.5s; }
+    .c-chaussee { --brut: #7D8386; animation-delay: 0.9s; }
+    .c-trottoir { --brut: #C3C6C5; animation-delay: 1.3s; }
+    .c-toit     { --brut: #8E9294; animation-delay: 1.7s; }
+    .c-plat     { --brut: #B0B4B5; animation-delay: 1.7s; }
+    .c-vert     { --brut: #A5A9A8; animation-delay: 2.1s; }
+    .c-vege     { --brut: #8A908D; animation-delay: 2.1s; }
+    .c-arbre    { --brut: #6E7472; animation-delay: 2.1s; }
+    @keyframes segmente { from { fill: var(--brut); } }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(2.5rem, 6vw, 4rem) 0; border-top: 1px solid var(--filet); }
+  section > h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .intro { max-width: var(--mesure); color: var(--encre-douce); margin: 0 0 2.5rem; }
+
+  /* ---------- Projets ---------- */
+  .projet {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+    padding: 2.5rem 0;
+  }
+  .projet + .projet { border-top: 1px solid var(--filet); }
+  .meta { font-family: var(--titre); font-size: 0.92rem; color: var(--encre-douce); line-height: 1.5; }
+  .meta strong { display: block; color: var(--encre); font-weight: 650; font-size: 1rem; }
+  .meta p { margin: 0 0 0.6rem; }
+  .outils { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.9rem 0 0; }
+  .outils li {
+    font-size: 0.8rem; padding: 0.12rem 0.5rem;
+    border: 1px solid var(--filet); border-radius: 2px; background: #fff;
+    color: var(--encre);
+  }
+  .corps { max-width: var(--mesure); }
+  .corps h3 { font-size: clamp(1.3rem, 2.3vw, 1.6rem); font-weight: 680; margin-bottom: 0.9rem; }
+  .corps p { margin: 0 0 1rem; }
+  .corps ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .corps li { margin-bottom: 0.35rem; }
+  .corps li::marker { color: var(--eau); }
+  .resultat { border-left: 3px solid var(--eau); padding-left: 1rem; }
+
+  .media { margin: 1.5rem 0 0; }
+  .duo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: 1.5rem; }
+  .duo .media { margin: 0; }
+  .media img { border-radius: 4px; border: 1px solid var(--filet); }
+  .media figcaption { font-size: 0.88rem; color: var(--encre-douce); margin-top: 0.5rem; }
+
+  /* Chaîne de traitement du projet Setec : une vraie séquence d'étapes */
+  .chaine {
+    list-style: none; padding: 0; margin: 1.5rem 0 0.4rem;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem;
+    counter-reset: etape;
+    font-family: var(--titre); font-size: 0.85rem; line-height: 1.3;
+  }
+  .chaine li {
+    position: relative;
+    background: #fff; border: 1px solid var(--filet); border-radius: 3px;
+    padding: 0.7rem 0.65rem 0.75rem;
+    counter-increment: etape;
+  }
+  .chaine li::before {
+    content: counter(etape);
+    display: block; font-weight: 700; color: var(--eau-texte); margin-bottom: 0.25rem;
+  }
+  .chaine li + li::after {
+    content: ""; position: absolute; left: -0.5rem; top: 50%;
+    width: 0.5rem; height: 2px; background: var(--eau);
+  }
+  .chaine-legende { font-size: 0.88rem; color: var(--encre-douce); }
+
+  .sous-titre { font-size: 1.15rem; font-weight: 650; margin: 2.5rem 0 0.8rem; }
+  .autres { list-style: none; padding: 0; margin: 0; max-width: var(--mesure); }
+  .autres li { padding: 0.7rem 0; border-top: 1px solid var(--filet); }
+  .autres span { display: block; font-family: var(--titre); font-size: 0.88rem; color: var(--encre-douce); }
+
+  /* ---------- Parcours ---------- */
+  .parcours { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+  .parcours li {
+    display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem;
+    padding: 0.85rem 0; border-top: 1px solid var(--filet);
+  }
+  .parcours li:first-child { border-top: 0; }
+  .parcours time { font-family: var(--titre); font-weight: 650; color: var(--eau-texte); }
+  .parcours strong { font-family: var(--titre); font-weight: 650; display: block; }
+  .parcours span { color: var(--encre-douce); font-size: 0.98rem; }
+
+  /* ---------- Engagements ---------- */
+  .engagements {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+    list-style: none; padding: 0; margin: 0;
+  }
+  .engagements h3 { font-size: 1.15rem; font-weight: 650; margin-bottom: 0.4rem; }
+  .engagements p { margin: 0; max-width: 52ch; }
+  .chiffres { font-family: var(--titre); color: var(--eau-texte); font-weight: 600; font-size: 0.95rem; margin-top: 0.4rem !important; }
+
+  /* ---------- Contact ---------- */
+  .contact { padding-bottom: clamp(3rem, 7vw, 5rem); }
+  .contact p { max-width: 52ch; }
+  footer { font-family: var(--titre); font-size: 0.85rem; color: var(--encre-douce); padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--filet); }
+
+  /* ---------- Petits écrans ---------- */
+  @media (max-width: 880px) {
+    .entete { grid-template-columns: 1fr; }
+    .projet { grid-template-columns: 1fr; gap: 0.75rem; }
+    .engagements { grid-template-columns: 1fr; }
+    .chaine { grid-template-columns: 1fr; }
+    .duo { grid-template-columns: 1fr; }
+    .chaine li + li::after { left: 1.2rem; top: -0.5rem; width: 2px; height: 0.5rem; }
+  }
+  @media (max-width: 520px) {
+    .parcours li { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= EN-TÊTE ================= -->
+  <header class="entete">
+    <div>
+      <h1>Paul Boullier</h1>
+      <p class="role">Ingénieur IA et innovation pour la ville et l'eau</p>
+      <p>Je conçois des outils d'intelligence artificielle et de modélisation pour les infrastructures urbaines, et je veux piloter leur déploiement auprès des équipes de terrain.</p>
+      <p>Double diplôme ENS Paris-Saclay et École des Ponts ParisTech.</p>
+      <p class="dispo">Disponible à partir de janvier 2027.</p>
+      <ul class="liens">
+        <li><a class="principal" href="mailto:paul.boullier@ens-paris-saclay.fr">M'écrire</a></li>
+        <!-- Remplace l'adresse ci-dessous par celle de ton profil LinkedIn -->
+        <li><a href="https://www.linkedin.com/in/TON-PROFIL/" rel="noopener">LinkedIn</a></li>
+        <!-- Dépose ton CV en PDF à côté de ce fichier, sous le nom cv.pdf -->
+        <li><a href="cv.pdf" download>Télécharger mon CV</a></li>
+      </ul>
+    </div>
+
+    <figure class="plan">
+      <svg viewBox="0 0 480 380" role="img" aria-labelledby="plan-titre">
+        <title id="plan-titre">Illustration d'un quartier dont chaque surface est colorée selon sa classe : chaussée, trottoir, toitures, espaces verts, eau</title>
+        <rect width="480" height="380" fill="#E6E9E6"/>
+        <!-- Eau -->
+        <path class="c c-eau" d="M0,338 C110,316 250,362 480,330 L480,380 L0,380 Z"/>
+        <!-- Trottoirs -->
+        <g class="c c-trottoir">
+          <rect x="0" y="141" width="480" height="9"/>
+          <rect x="0" y="184" width="480" height="9"/>
+          <rect x="188" y="0" width="8" height="380"/>
+          <rect x="226" y="0" width="8" height="380"/>
+          <rect x="365" y="184" width="7" height="196"/>
+          <rect x="398" y="184" width="7" height="196"/>
+          <rect x="14" y="276" width="112" height="28"/>
+        </g>
+        <!-- Chaussées et parking -->
+        <g class="c c-chaussee">
+          <rect x="0" y="150" width="480" height="34"/>
+          <rect x="196" y="0" width="30" height="380"/>
+          <rect x="372" y="184" width="26" height="196"/>
+          <rect x="14" y="204" width="112" height="62"/>
+        </g>
+        <g stroke="#F5F7F6" stroke-width="1.5" opacity="0.85">
+          <line x1="28" y1="204" x2="28" y2="226"/><line x1="44" y1="204" x2="44" y2="226"/>
+          <line x1="60" y1="204" x2="60" y2="226"/><line x1="76" y1="204" x2="76" y2="226"/>
+          <line x1="92" y1="204" x2="92" y2="226"/><line x1="108" y1="204" x2="108" y2="226"/>
+          <line x1="28" y1="244" x2="28" y2="266"/><line x1="44" y1="244" x2="44" y2="266"/>
+          <line x1="60" y1="244" x2="60" y2="266"/><line x1="76" y1="244" x2="76" y2="266"/>
+          <line x1="92" y1="244" x2="92" y2="266"/><line x1="108" y1="244" x2="108" y2="266"/>
+          <line x1="0" y1="167" x2="480" y2="167" stroke-dasharray="10 9"/>
+          <line x1="211" y1="0" x2="211" y2="141" stroke-dasharray="10 9"/>
+          <line x1="211" y1="193" x2="211" y2="380" stroke-dasharray="10 9"/>
+        </g>
+        <!-- Toitures en pente -->
+        <g class="c c-toit">
+          <rect x="14" y="16" width="70" height="52"/>
+          <rect x="82" y="78" width="96" height="52"/>
+          <rect x="138" y="204" width="42" height="96"/>
+          <rect x="242" y="270" width="56" height="42"/>
+          <rect x="412" y="204" width="56" height="72"/>
+        </g>
+        <!-- Toitures plates -->
+        <g class="c c-plat">
+          <rect x="96" y="16" width="82" height="50"/>
+          <rect x="384" y="14" width="84" height="56"/>
+          <rect x="242" y="202" width="114" height="58"/>
+        </g>
+        <!-- Toitures végétalisées -->
+        <g class="c c-vert">
+          <rect x="14" y="80" width="56" height="50"/>
+          <rect x="384" y="80" width="84" height="52"/>
+        </g>
+        <!-- Espaces verts -->
+        <g class="c c-vege">
+          <rect x="242" y="10" width="128" height="122" rx="3"/>
+          <rect x="306" y="270" width="50" height="42"/>
+          <rect x="412" y="284" width="56" height="26"/>
+        </g>
+        <!-- Arbres -->
+        <g class="c c-arbre">
+          <circle cx="266" cy="36" r="12"/><circle cx="300" cy="28" r="10"/>
+          <circle cx="342" cy="44" r="13"/><circle cx="276" cy="92" r="11"/>
+          <circle cx="322" cy="106" r="12"/><circle cx="352" cy="84" r="9"/>
+          <circle cx="330" cy="290" r="9"/><circle cx="440" cy="297" r="8"/>
+        </g>
+      </svg>
+      <ul class="legende" aria-label="Légende">
+        <li><i style="background:var(--asphalte)"></i>Chaussée</li>
+        <li><i style="background:var(--gres)"></i>Trottoir</li>
+        <li><i style="background:var(--brique)"></i>Toiture en pente</li>
+        <li><i style="background:var(--toit-plat)"></i>Toiture plate</li>
+        <li><i style="background:var(--toit-vert)"></i>Toiture végétalisée</li>
+        <li><i style="background:var(--vegetal)"></i>Espace vert</li>
+        <li><i style="background:var(--eau)"></i>Eau</li>
+      </ul>
+      <figcaption>Un quartier vu par un modèle de segmentation : chaque surface est reconnue et classée. C'est le point de départ de mon outil de désimperméabilisation.</figcaption>
+    </figure>
+  </header>
+
+  <!-- ================= PROJETS ================= -->
+  <section id="projets" aria-labelledby="projets-titre">
+    <h2 id="projets-titre">Projets</h2>
+    <p class="intro">Six projets menés en stage et en formation, de l'image aérienne à la modélisation sismique. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
+
+    <!-- Projet 1 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>Setec Hydratec</strong>Stage de fin d'études, août à décembre 2026</p>
+        <ul class="outils"><li>Python</li><li>Deep learning</li><li>Télédétection</li><li>SIG</li><li>LiDAR</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Cartographier automatiquement les surfaces à désimperméabiliser</h3>
+        <p>Les sols imperméables empêchent la pluie de s'infiltrer, saturent les réseaux d'assainissement et aggravent les inondations. Pour cibler leurs opérations de désimperméabilisation, les collectivités ont besoin de savoir précisément ce qui recouvre leur sol.</p>
+        <ul>
+          <li>Analyse des méthodes et des offres existantes, puis cadrage de l'outil avec les équipes d'hydraulique urbaine.</li>
+          <li>Classement de chaque pixel de 10 cm dans l'une de 20 classes qui croisent l'usage (toiture, chaussée, trottoir, parking, place…) et la perméabilité, à partir des orthophotos de l'IGN et du LiDAR HD.</li>
+          <li>Un ensemble de réseaux de segmentation sémantique (SegFormer et U-Net) entraîné sur 100 tuiles que j'ai annotées à la main, complété par des modules dédiés à l'eau, à la végétation et aux toitures.</li>
+          <li>Correction des ombres en amont, post-traitements géométriques en aval, puis repérage des zones où implanter noues, chaussées réservoirs ou cours végétalisées.</li>
+        </ul>
+        <!-- Une fois la question de l'outil réglée avec Setec, tu pourras ajouter ce résultat chiffré, tiré de ton rapport :
+             « Évaluée sur 62 ha jamais vus à l'entraînement, la carte distingue surfaces perméables et imperméables pour 92,2 % des pixels, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA. » -->
+        <p class="resultat">Une analyse chiffrée et reproductible qui remplace le repérage manuel sur vue aérienne, présentée à la direction du groupe.</p>
+        <ol class="chaine" aria-label="Chaîne de traitement de l'outil">
+          <li>Orthophotos IGN et LiDAR HD</li>
+          <li>Correction des ombres</li>
+          <li>Segmentation par IA en 20 classes</li>
+          <li>Modules eau, végétation et toitures</li>
+          <li>Carte des surfaces et zones prioritaires</li>
+        </ol>
+        <p class="chaine-legende">La chaîne de traitement, de l'image aérienne à la carte des zones prioritaires.</p>
+      </div>
+    </article>
+
+    <!-- Projet 2 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>ENS Paris-Saclay et CentraleSupélec</strong>Projet de master, 2024-2025</p>
+        <ul class="outils"><li>Python</li><li>PyTorch</li><li>Computer vision</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Détecter les fissures du béton par deep learning</h3>
+        <p>L'inspection visuelle des ouvrages est longue et repose sur l'œil de l'expert. L'objectif : repérer automatiquement l'endommagement à partir de simples images.</p>
+        <ul>
+          <li>Entraînement d'un réseau de neurones convolutif (CNN) sur des images de bâtiments endommagés.</li>
+          <li>Évaluation et optimisation du modèle pour fiabiliser la détection.</li>
+        </ul>
+        <!-- À compléter : un résultat chiffré si tu l'as (taille du jeu de données, précision obtenue...) -->
+        <p class="resultat">Une brique de vision par ordinateur transposable à l'inspection d'ouvrages par l'image.</p>
+        <!-- Ajoute une image sous images/fissures.jpg : elle s'affichera ici. Sans image, le bloc reste masqué. -->
+        <figure class="media" hidden>
+          <img src="images/fissures.jpg" alt="Fissures détectées automatiquement sur une image de béton" onload="this.closest('figure').hidden=false">
+          <figcaption>Fissures repérées par le modèle sur une image de test.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Projet 3 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>Institut d'ingénierie de l'UNAM, Mexique</strong>Stage de recherche, master 1, 2024</p>
+        <ul class="outils"><li>ANSYS</li><li>AutoCAD</li><li>Jumeau numérique</li><li>Relevé de terrain</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Protéger les églises de Morelos contre les séismes</h3>
+        <p>Le séisme du 19 septembre 2017 a gravement endommagé les églises de l'État de Morelos. Un programme de recherche financé par l'État mexicain vise à préserver ce patrimoine face à un aléa sismique en hausse.</p>
+        <ul>
+          <li>Relevés de terrain avec des chercheurs de l'université d'architecture de Morelos : inventaire des dégâts encore visibles, scanner laser 3D et drone. Travail mené en espagnol.</li>
+          <li>Préparation de l'essai sur table vibrante d'une maquette d'église à l'échelle 1:12, construite en briques de tepetate et chaux.</li>
+          <li>Construction du jumeau numérique de la maquette (géométrie et maillage sous AutoCAD), puis simulation sismique sous ANSYS avec un modèle de maçonnerie qui fissure.</li>
+          <li>Modélisation d'un dispositif d'isolation entre la tour et le campanile : sous effort latéral, il dissipe l'énergie et évite l'effondrement du campanile.</li>
+          <li>Recommandations : consolider en hiver, hors de la saison des pluies où la sismicité est la plus forte, et traiter en priorité les églises bâties sur les boues volcaniques du Popocatépetl.</li>
+        </ul>
+        <p class="resultat">Co-auteur de l'article <em>Seismic risk of church belfries</em>, publié dans <em>Architectural Heritage</em> en 2025.</p>
+        <div class="duo">
+          <figure class="media" hidden>
+            <img src="images/clocher-maquette.jpg" alt="Maquette d'église à l'échelle 1:12 en briques, dans le laboratoire de l'UNAM" onload="this.closest('figure').hidden=false">
+            <figcaption>La maquette à l'échelle 1:12, prête pour la table vibrante.</figcaption>
+          </figure>
+          <figure class="media" hidden>
+            <img src="images/clocher-jumeau.jpg" alt="Modèle numérique maillé de l'église, avec son dôme et son clocher" onload="this.closest('figure').hidden=false">
+            <figcaption>Son jumeau numérique, maillé pour la simulation.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- Projet 4 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>BRGM et LMPS</strong>Stage de recherche, master 2, 2025</p>
+        <ul class="outils"><li>Cast3M</li><li>Tremuri</li><li>Python</li><li>Éléments finis</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Comparer deux méthodes de modélisation sismique de la maçonnerie</h3>
+        <p>Pour évaluer la tenue des bâtiments en maçonnerie, les bureaux d'études utilisent des macro-éléments, rapides mais simplifiés. Avec la puissance de calcul actuelle, les éléments finis sont-ils devenus une meilleure option ?</p>
+        <ul>
+          <li>Construction d'un modèle éléments finis sous Cast3M avec une loi d'endommagement (Mazars) : calibration des paramètres matériau et étude de convergence du maillage.</li>
+          <li>Modèle macro-éléments équivalent sous Tremuri, sur la maison de Pavie, un cas de référence de la littérature, et confrontation avec des résultats publiés (OpenSees, comparatif de sept logiciels).</li>
+          <li>Outil Python de post-traitement : découpage du maillage en sous-blocs pour suivre l'endommagement et le comparer bloc par bloc entre les deux méthodes.</li>
+          <li>Travail à l'interface entre les chercheurs du LMPS et les ingénieurs du BRGM.</li>
+        </ul>
+        <!-- Aligne la mention de l'article avec ton CV : « en préparation » ou « en relecture » -->
+        <p class="resultat">Les deux méthodes sont complémentaires : les macro-éléments pour les évaluations globales rapides, les éléments finis pour l'analyse locale et la validation des modèles simplifiés. Article scientifique en cours.</p>
+      </div>
+    </article>
+
+    <!-- Projet 5 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>École des Ponts ParisTech, pour le ministère de la Transition écologique</strong>Projet en équipe de quatre, février à juin 2026</p>
+        <ul class="outils"><li>Aide à la décision</li><li>Excel</li><li>Design thinking</li><li>Politiques publiques</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Aider le ministère à choisir les quartiers pavillonnaires à transformer</h3>
+        <p>Avec le programme « Bien Lotis ! », lancé en 2026, le ministère accompagne la transformation de douze quartiers pavillonnaires représentatifs de la diversité française. Il lui fallait un outil pour évaluer et comparer les candidatures des collectivités.</p>
+        <ul>
+          <li>État de l'art sur les enjeux et les typologies du pavillonnaire, nourri d'échanges avec l'OFB, l'ANAH, le PUCA et l'Institut de la transition foncière.</li>
+          <li>Préconisations sur le contenu du dossier de candidature, reprises par le ministère dans le formulaire publié en avril 2026.</li>
+          <li>Conception d'un outil d'aide à la décision sous Excel : grille de saisie, calcul de 11 critères de fragilité et de 8 enjeux de mutation, fiche de synthèse pour le jury et comparateur de candidatures.</li>
+          <li>Démarche itérative : prototype, tests en jouant le rôle de deux communes candidates (40 minutes pour candidater, 30 minutes pour évaluer), améliorations puis notice d'utilisation.</li>
+        </ul>
+        <!-- Si l'outil a bien servi au comité technique après le 30 juin, remplace la phrase ci-dessous par : « Un outil utilisé par le comité technique pour départager les candidatures. » -->
+        <p class="resultat">Un outil conçu pour le comité technique du programme, prêt dès la clôture des candidatures le 30 juin 2026.</p>
+        <figure class="media" hidden>
+          <img src="images/mte-fiche-synthese.jpg" alt="Fiche de synthèse d'une candidature : radar des 11 critères de fragilité et histogramme des enjeux de mutation" onload="this.closest('figure').hidden=false">
+          <figcaption>La fiche de synthèse remise au jury, ici pour une candidature de test : radar des fragilités et enjeux prioritaires.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Projet 6 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>Eduscol STI</strong>Ressource pédagogique publiée en mars 2025</p>
+        <ul class="outils"><li>Vulgarisation</li><li>Eaux pluviales</li><li>Rédaction technique</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Expliquer les toitures végétalisées</h3>
+        <p>Les toitures végétalisées retiennent l'eau de pluie, isolent les bâtiments et rafraîchissent la ville. Encore faut-il comprendre comment elles fonctionnent, et à quelles conditions elles tiennent leurs promesses.</p>
+        <ul>
+          <li>État de l'art, mémoire et leçon réalisés en licence à l'ENS Paris-Saclay, puis adaptés en ressource pour les enseignants.</li>
+          <li>Au programme : structure d'un toit végétalisé, rétention des eaux pluviales, apports thermiques et acoustiques, qualité de l'air, biodiversité et îlot de chaleur, mais aussi contraintes, coûts et pathologies.</li>
+          <li>Ressource co-signée avec Raphaël Pelenc, auteur du cas d'application.</li>
+        </ul>
+        <p class="resultat">Publiée sur Eduscol STI, le portail pédagogique de l'Éducation nationale. <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/17800/17800-les-toitures-vegetalisees-des-alliees-pour-les-villes-de-demain-ensps.pdf" rel="noopener">Lire la ressource (PDF)</a></p>
+      </div>
+    </article>
+
+    <h3 class="sous-titre">Autres projets</h3>
+    <ul class="autres">
+      <li>Modélisation par éléments finis (Abaqus) d'un essai d'arrachement d'une barre d'acier dans le béton, pour étudier l'apport des nanotubes de carbone à l'adhérence : loi d'endommagement du béton, interface cohésive et géométrie adaptée pour éviter un biais de mesure. Une fois calibré, le modèle doit remplacer une partie des essais en laboratoire, longs et coûteux.<span>Projet de recherche, master 1, ENS Paris-Saclay, 2024</span></li>
+      <li>Conception et fabrication d'instruments de musique en équipe, et analyse vibratoire d'une caisse claire.<span>Projet d'ingénierie, licence, ENS Paris-Saclay</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= PARCOURS ================= -->
+  <section id="parcours" aria-labelledby="parcours-titre">
+    <h2 id="parcours-titre">Parcours</h2>
+    <p class="intro">Une formation d'ingénieur en génie civil, complétée par l'eau, la ville et l'économie.</p>
+    <ol class="parcours">
+      <li><time>2025-2026</time><div><strong>École des Ponts ParisTech</strong><span>Diplôme d'ingénieur, départements Ville, Environnement, Transport et Économie, Gestion, Finance</span></div></li>
+      <li><time>2024-2025</time><div><strong>CentraleSupélec et ENS Paris-Saclay</strong><span>Master 2 Génie civil, spécialité modélisation numérique</span></div></li>
+      <li><time>2023-2024</time><div><strong>ENS Paris-Saclay</strong><span>Master 1 Génie civil</span></div></li>
+      <li><time>2022-2023</time><div><strong>ENS Paris-Saclay</strong><span>Licence 3</span></div></li>
+      <li><time>2020-2022</time><div><strong>Lycée Jean-Baptiste Say, Paris</strong><span>Classes préparatoires PTSI et PT*</span></div></li>
+    </ol>
+  </section>
+
+  <!-- ================= ENGAGEMENTS ================= -->
+  <section id="engagements" aria-labelledby="engagements-titre">
+    <h2 id="engagements-titre">Engagements</h2>
+    <p class="intro">Organiser, coordonner, représenter : ce que j'ai appris en dehors des cours.</p>
+    <ul class="engagements">
+      <li>
+        <h3>Organisation des InterENS</h3>
+        <p>Événement multisports à Vichy, organisé avec le bureau des sports.</p>
+        <p class="chiffres">800 étudiants de 5 ENS, 3 jours, 60 bénévoles encadrés</p>
+      </li>
+      <li>
+        <h3>Gala de l'ENS Paris-Saclay</h3>
+        <p>Responsable technique au sein de l'équipe organisatrice : scène, sécurité, coordination des prestataires.</p>
+        <p class="chiffres">1 200 participants, 90 k€ de budget, équipe de 8</p>
+      </li>
+      <li>
+        <h3>Conseil d'administration de l'ENS Paris-Saclay</h3>
+        <p>Élu étudiant : représentation des étudiants et participation aux décisions stratégiques et budgétaires de l'école.</p>
+      </li>
+      <li>
+        <h3>Club de rugby</h3>
+        <p>Vice-président du club, joueur depuis quatre ans.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact" aria-labelledby="contact-titre">
+    <h2 id="contact-titre">Contact</h2>
+    <p>Un projet, un poste ou une question sur l'un de ces travaux : écrivez-moi à <a href="mailto:paul.boullier@ens-paris-saclay.fr">paul.boullier@ens-paris-saclay.fr</a> ou retrouvez-moi sur <a href="https://www.linkedin.com/in/TON-PROFIL/" rel="noopener">LinkedIn</a>.</p>
+  </section>
+
+</div>
+<footer>
+  <div class="page">Paul Boullier, 2026</div>
+</footer>
+</body>
+</html>
