@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paul Boullier – Projets d'ingénierie</title>
-<meta name="description" content="Portfolio de Paul Boullier, ingénieur ENS Paris-Saclay et École des Ponts ParisTech : IA, eau et infrastructures urbaines.">
+<meta name="description" content="Portfolio de Paul Boullier, ingénieur ENS Paris-Saclay et École des Ponts ParisTech : IA, modélisation et aide à la décision pour l'ingénierie et la ville.">
 <meta property="og:title" content="Paul Boullier – Projets d'ingénierie">
-<meta property="og:description" content="IA, eau et infrastructures urbaines : mes projets, de la segmentation d'images aériennes à la modélisation sismique.">
+<meta property="og:description" content="IA, modélisation et aide à la décision : mes projets, de la segmentation d'images aériennes à la modélisation sismique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -262,8 +262,8 @@
         <img class="portrait" src="images/photo.jpg" alt="Portrait de Paul Boullier" hidden onload="this.hidden=false">
         <h1>Paul Boullier</h1>
       </div>
-      <p class="role">Ingénieur IA et innovation pour la ville et l'eau</p>
-      <p>Je conçois des outils d'intelligence artificielle et de modélisation pour les infrastructures urbaines, et je veux piloter leur déploiement auprès des équipes de terrain.</p>
+      <p class="role">Ingénieur IA et modélisation pour l'ingénierie et la ville</p>
+      <p>Je conçois des outils d'intelligence artificielle, de modélisation et d'aide à la décision, et je veux accompagner leur déploiement auprès des équipes métier dans les grandes entreprises.</p>
       <p>Double diplôme ENS Paris-Saclay et École des Ponts ParisTech.</p>
       <p class="dispo">Disponible à partir de janvier 2027.</p>
       <ul class="liens">
@@ -357,7 +357,7 @@
   <!-- ================= PROJETS ================= -->
   <section id="projets" aria-labelledby="projets-titre">
     <h2 id="projets-titre">Projets</h2>
-    <p class="intro">Six projets menés en stage et en formation, en commençant par les plus proches de ce que je veux faire : l'IA et l'aide à la décision au service de la ville et de l'eau. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
+    <p class="intro">Six projets menés en stage et en formation, de l'image aérienne à la modélisation sismique. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
 
     <!-- Projet 1 -->
     <article class="projet">
@@ -415,35 +415,6 @@
     <!-- Projet 3 -->
     <article class="projet">
       <div class="meta">
-        <p><strong>ENS Paris-Saclay</strong>Bureau d'études de master 1, 2024</p>
-        <ul class="outils"><li>Python</li><li>PyTorch</li><li>Computer vision</li></ul>
-      </div>
-      <div class="corps">
-        <h3>Détecter les fissures dans la maçonnerie par deep learning</h3>
-        <p>L'inspection visuelle des ouvrages est longue et dépend de l'œil de l'expert. L'objectif : apprendre à un réseau de neurones à distinguer, sur une simple photo, un mur en briques fissuré d'un mur sain.</p>
-        <ul>
-          <li>Préparation d'un jeu de 856 images de murs en maçonnerie, réparties entre entraînement (600), validation (128) et test (128).</li>
-          <li>Comparaison d'un perceptron multicouche et de réseaux convolutifs (CNN) sous PyTorch, avec réglage des hyperparamètres par recherche en grille.</li>
-          <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) : précision, rappel, F1 et matrices de confusion.</li>
-          <li>Analyse des filtres de convolution appris, dont certains réagissent à des motifs rectilignes proches des fissures.</li>
-        </ul>
-        <p class="resultat">Sur les images de test, la meilleure architecture repère 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
-        <div class="duo duo-large">
-          <figure class="media" hidden>
-            <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques : à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
-            <figcaption>Un mur fissuré et un mur sain du jeu de données (images : Hallee et al., 2021).</figcaption>
-          </figure>
-          <figure class="media" hidden>
-            <img src="images/fissures-confusion.png" alt="Matrice de confusion : 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
-            <figcaption>Matrice de confusion sur les images de test.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- Projet 4 -->
-    <article class="projet">
-      <div class="meta">
         <p><strong>Institut d'ingénierie de l'UNAM, Mexique</strong>Stage de recherche, master 1, 2024</p>
         <ul class="outils"><li>ANSYS</li><li>AutoCAD</li><li>Jumeau numérique</li><li>Relevé de terrain</li></ul>
       </div>
@@ -471,7 +442,7 @@
       </div>
     </article>
 
-    <!-- Projet 5 -->
+    <!-- Projet 4 -->
     <article class="projet">
       <div class="meta">
         <p><strong>BRGM et LMPS</strong>Stage de recherche, master 2, 2025</p>
@@ -496,6 +467,35 @@
           <figure class="media" hidden>
             <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6 cm de déplacement : fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
             <figcaption>… puis, à 1,6 cm, des fissures traversent le haut des portes et des fenêtres.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <!-- Projet 5 -->
+    <article class="projet">
+      <div class="meta">
+        <p><strong>ENS Paris-Saclay</strong>Bureau d'études de master 1, 2024</p>
+        <ul class="outils"><li>Python</li><li>PyTorch</li><li>Computer vision</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Détecter les fissures dans la maçonnerie par deep learning</h3>
+        <p>L'inspection visuelle des ouvrages est longue et dépend de l'œil de l'expert. L'objectif : apprendre à un réseau de neurones à distinguer, sur une simple photo, un mur en briques fissuré d'un mur sain.</p>
+        <ul>
+          <li>Préparation d'un jeu de 856 images de murs en maçonnerie, réparties entre entraînement (600), validation (128) et test (128).</li>
+          <li>Comparaison d'un perceptron multicouche et de réseaux convolutifs (CNN) sous PyTorch, avec réglage des hyperparamètres par recherche en grille.</li>
+          <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) : précision, rappel, F1 et matrices de confusion.</li>
+          <li>Analyse des filtres de convolution appris, dont certains réagissent à des motifs rectilignes proches des fissures.</li>
+        </ul>
+        <p class="resultat">Sur les images de test, la meilleure architecture repère 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
+        <div class="duo duo-large">
+          <figure class="media" hidden>
+            <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques : à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
+            <figcaption>Un mur fissuré et un mur sain du jeu de données (images : Hallee et al., 2021).</figcaption>
+          </figure>
+          <figure class="media" hidden>
+            <img src="images/fissures-confusion.png" alt="Matrice de confusion : 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
+            <figcaption>Matrice de confusion sur les images de test.</figcaption>
           </figure>
         </div>
       </div>
