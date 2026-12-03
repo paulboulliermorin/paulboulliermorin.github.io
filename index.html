@@ -295,11 +295,11 @@
         <h1>Paul Boullier</h1>
       </div>
       <p class="role">Ingénieur IA et modélisation pour l'ingénierie et la ville</p>
-      <p>Je conçois des outils d'intelligence artificielle, de modélisation et d'aide à la décision, et je veux accompagner leur déploiement auprès des équipes métier dans les grandes entreprises.</p>
+      <p>Je conçois et développe des outils d'intelligence artificielle, de modélisation et d'aide à la décision, et souhaite piloter leur déploiement auprès des équipes opérationnelles au sein de grands groupes.</p>
       <p>Double diplôme ENS Paris-Saclay et École des Ponts ParisTech.</p>
       <p class="dispo">Disponible à partir de janvier 2027.</p>
       <ul class="liens">
-        <li><a class="principal" href="mailto:paul.boullier@ens-paris-saclay.fr">M'écrire</a></li>
+        <li><a class="principal" href="mailto:paul.boullier@ens-paris-saclay.fr">Me contacter</a></li>
         <li><a href="https://www.linkedin.com/in/paul-boullier-73a86724a/" rel="noopener">LinkedIn</a></li>
         <!-- Dépose ton CV en PDF à côté de ce fichier, sous le nom CV.pdf -->
         <li><a href="CV.pdf" download>Télécharger mon CV</a></li>
@@ -325,7 +325,7 @@
   <!-- ================= PROJETS ================= -->
   <section id="projets" aria-labelledby="projets-titre">
     <h2 id="projets-titre">Projets</h2>
-    <p class="intro">Six projets menés en stage et en formation, de l'image aérienne à la modélisation sismique. Pour chacun : le besoin de départ, ce que j'ai fait et ce que ça a donné.</p>
+    <p class="intro">Six projets conduits en stage et en formation, de l'analyse d'images aériennes à la modélisation sismique. Chacun est présenté selon la même trame : la problématique initiale, les solutions que j'ai développées et les résultats obtenus.</p>
 
     <!-- Projet 1 -->
     <article class="projet" id="projet-setec">
@@ -335,14 +335,14 @@
       </div>
       <div class="corps">
         <h3>Cartographier automatiquement les surfaces à désimperméabiliser</h3>
-        <p>Les sols imperméables empêchent la pluie de s'infiltrer, saturent les réseaux d'assainissement et aggravent les inondations. Pour cibler leurs opérations de désimperméabilisation, les collectivités ont besoin de savoir précisément ce qui recouvre leur sol, et où agir en premier.</p>
+        <p>L'imperméabilisation des sols empêche l'infiltration des eaux pluviales, sature les réseaux d'assainissement et aggrave le risque d'inondation. Pour cibler leurs opérations de désimperméabilisation, les collectivités doivent disposer d'une connaissance fine de l'occupation de leurs sols et identifier les secteurs d'intervention prioritaires.</p>
         <ul>
-          <li>Analyse des méthodes et des offres existantes, puis développement en continu selon une démarche agile : des versions successives de l'outil, ajustées au fil des retours des équipes d'hydraulique urbaine.</li>
+          <li>Analyse comparative des méthodes et des offres existantes, puis développement continu selon une démarche agile : versions successives de l'outil, affinées au gré des retours des équipes d'hydraulique urbaine.</li>
           <li>Classification au pixel (10 cm) en 20 classes qui croisent l'usage (toiture, chaussée, trottoir, parking, place…) et la perméabilité, à partir des orthophotos de l'IGN et du LiDAR HD.</li>
-          <li>Segmentation sémantique (SegFormer) entraînée sur des orthophotos que j'ai annotées à la main, complétée par des modules dédiés à l'eau, aux espaces verts et aux toitures.</li>
-          <li>Passage de la carte au plan d'action : repérage des sites désimperméabilisables (parkings, places, cours d'école), classement selon leur surface et leur opportunité, et une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
+          <li>Segmentation sémantique (SegFormer) entraînée sur des orthophotos annotées manuellement, et complétée par des modules dédiés à l'eau, aux espaces verts et aux toitures.</li>
+          <li>De la cartographie au plan d'action : identification des sites désimperméabilisables (parkings, places, cours d'école), hiérarchisation selon leur surface et leur opportunité, et élaboration d'une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
         </ul>
-        <p class="resultat">Évaluée sur 62 ha jamais vus à l'entraînement, la carte distingue surfaces perméables et imperméables pour 92,2 % des pixels, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et retrouve la surface imperméable totale à 1 % près. Sur le premier secteur étudié, l'outil a repéré 108 sites et 5,79 ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
+        <p class="resultat">Évaluée sur 62 ha absents du jeu d'entraînement, la carte classe correctement 92,2 % des pixels entre surfaces perméables et imperméables, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et estime la surface imperméable totale à 1 % près. Sur le premier secteur étudié, l'outil a identifié 108 sites, représentant 5,79 ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
 
         <figure class="media pleine" hidden>
           <a href="images/setec-architecture.png" target="_blank" rel="noopener"><img src="images/setec-architecture.png" alt="Schéma de l'outil : orthophotos et hauteurs LiDAR, tuiles annotées en 20 classes, apprentissage SegFormer, modules dédiés eau, espaces verts et toitures, puis carte de classes" onload="this.closest('figure').hidden=false"></a>
@@ -357,7 +357,7 @@
         </figure>
         <figure class="media pleine" hidden>
           <a href="images/setec-plan-sites.jpg" target="_blank" rel="noopener"><img src="images/setec-plan-sites.jpg" alt="Plan d'un secteur avec 108 sites numérotés selon leur rang : parkings, places, cours d'école, et le gisement désimperméabilisable total" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Le plan d'action : les sites d'un secteur, classés par surface et opportunité. Cliquez pour agrandir.</figcaption>
+          <figcaption>Le plan d'action : les sites d'un secteur, hiérarchisés selon leur surface et leur opportunité. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="media pleine" hidden>
           <a href="images/setec-fiche-site.jpg" target="_blank" rel="noopener"><img src="images/setec-fiche-site.jpg" alt="Fiche d'un site, une cour d'école : surface, gisement, scores d'enjeux, de contraintes et d'opportunité, foncier et filière conseillée" onload="this.closest('figure').hidden=false"></a>
@@ -382,16 +382,16 @@
         <ul class="outils"><li>Aide à la décision</li><li>Excel</li><li>Design thinking</li><li>Politiques publiques</li></ul>
       </div>
       <div class="corps">
-        <h3>Aider le ministère à choisir les quartiers pavillonnaires à transformer</h3>
-        <p>Avec le programme « Bien Lotis ! », lancé en 2026, le ministère accompagne la transformation de douze quartiers pavillonnaires représentatifs de la diversité française. Il lui fallait un outil pour évaluer et comparer les candidatures des collectivités.</p>
+        <h3>Accompagner le ministère dans la sélection des quartiers pavillonnaires à transformer</h3>
+        <p>Avec le programme « Bien Lotis ! », lancé en 2026, le ministère accompagne la transformation de douze quartiers pavillonnaires représentatifs de la diversité du territoire. Il devait se doter d'un outil permettant d'évaluer et de comparer les candidatures des collectivités.</p>
         <ul>
-          <li>État de l'art sur les enjeux et les typologies du pavillonnaire, nourri d'échanges avec l'OFB, l'ANAH, le PUCA et l'Institut de la transition foncière.</li>
+          <li>État de l'art sur les enjeux et les typologies du pavillonnaire, enrichi par des entretiens avec l'OFB, l'ANAH, le PUCA et l'Institut de la transition foncière.</li>
           <li>Préconisations sur le contenu du dossier de candidature, reprises par le ministère dans le formulaire publié en avril 2026.</li>
           <li>Conception d'un outil d'aide à la décision sous Excel : grille de saisie, calcul de 11 critères de fragilité et de 8 enjeux de mutation, fiche de synthèse pour le jury et comparateur de candidatures.</li>
-          <li>Démarche itérative : prototype, tests en jouant le rôle de deux communes candidates (40 minutes pour candidater, 30 minutes pour évaluer), améliorations puis notice d'utilisation.</li>
+          <li>Démarche itérative : prototypage, tests sur le formulaire officiel en simulant deux candidatures communales (40 minutes pour candidater, 30 pour évaluer), améliorations successives et rédaction d'une notice d'utilisation.</li>
         </ul>
         <!-- Si l'outil a bien servi au comité technique après le 30 juin, remplace la phrase ci-dessous par : « Un outil utilisé par le comité technique pour départager les candidatures. » -->
-        <p class="resultat">Un outil conçu pour le comité technique du programme, prêt dès la clôture des candidatures le 30 juin 2026.</p>
+        <p class="resultat">Un outil opérationnel destiné au comité technique du programme, livré pour la clôture des candidatures le 30 juin 2026.</p>
         <figure class="media" hidden>
           <img src="images/mte-fiche-synthese.jpg" alt="Fiche de synthèse d'une candidature : radar des 11 critères de fragilité et histogramme des enjeux de mutation" onload="this.closest('figure').hidden=false">
           <figcaption>La fiche de synthèse remise au jury, ici pour une candidature de test : radar des fragilités et enjeux prioritaires.</figcaption>
@@ -406,14 +406,14 @@
         <ul class="outils"><li>ANSYS</li><li>AutoCAD</li><li>Jumeau numérique</li><li>Relevé de terrain</li></ul>
       </div>
       <div class="corps">
-        <h3>Protéger les églises de Morelos contre les séismes</h3>
+        <h3>Renforcer les églises de Morelos face au risque sismique</h3>
         <p>Le séisme du 19 septembre 2017 a gravement endommagé les églises de l'État de Morelos. Un programme de recherche financé par l'État mexicain vise à préserver ce patrimoine face à un aléa sismique en hausse.</p>
         <ul>
-          <li>Relevés de terrain avec des chercheurs de l'université d'architecture de Morelos : inventaire des dégâts encore visibles, scanner laser 3D et drone.</li>
+          <li>Campagne de relevés de terrain menée avec des chercheurs de l'université d'architecture de Morelos : inventaire des désordres structurels, numérisation par scanner laser 3D et par drone.</li>
           <li>Préparation de l'essai sur table vibrante d'une maquette d'église à l'échelle 1:12, construite en briques de tepetate et chaux.</li>
           <li>Construction du jumeau numérique de la maquette (géométrie et maillage sous AutoCAD), puis simulation sismique sous ANSYS avec des éléments SOLID65, qui modélisent la fissuration en traction et l'écrasement en compression de la maçonnerie, à partir de propriétés mesurées sur des maçonneries de couvents du XVIe siècle.</li>
           <li>Modélisation d'un dispositif d'isolation entre la tour et le campanile : sous effort latéral, il dissipe l'énergie et évite l'effondrement du campanile.</li>
-          <li>Recommandations : consolider en hiver, hors de la saison des pluies où la sismicité est la plus forte, et traiter en priorité les églises bâties sur les boues volcaniques du Popocatépetl.</li>
+          <li>Formulation de recommandations : programmer les travaux de consolidation en hiver, hors de la saison des pluies où la sismicité est la plus forte, et traiter en priorité les églises fondées sur les boues volcaniques du Popocatépetl.</li>
         </ul>
         <p class="resultat">Co-auteur de l'article <em>Seismic risk of church belfries</em>, publié dans <em>Architectural Heritage</em> en 2025.</p>
         <div class="duo">
@@ -445,12 +445,12 @@
       </div>
       <div class="corps">
         <h3>Comparer deux méthodes de modélisation dynamique de la maçonnerie</h3>
-        <p>Pour évaluer la tenue des bâtiments en maçonnerie, les bureaux d'études utilisent des macro-éléments, rapides mais simplifiés. Avec la puissance de calcul actuelle, les éléments finis sont-ils devenus une meilleure option ?</p>
+        <p>Pour évaluer la tenue des bâtiments en maçonnerie, les bureaux d'études utilisent des macro-éléments, rapides mais simplifiés. Les progrès de la puissance de calcul permettent-ils désormais de leur préférer les éléments finis ?</p>
         <ul>
           <li>Construction d'un modèle éléments finis sous Cast3M avec une loi d'endommagement (Mazars) : calibration des paramètres matériau et étude de convergence du maillage.</li>
           <li>Modèle macro-éléments équivalent sous Tremuri, sur la maison de Pavia, un cas de référence de la littérature, et confrontation avec des résultats publiés (OpenSees, comparatif de sept logiciels).</li>
-          <li>Outil Python de post-traitement : découpage du maillage en sous-blocs pour suivre l'endommagement et le comparer bloc par bloc entre les deux méthodes.</li>
-          <li>Travail à l'interface entre les chercheurs du LMPS et les ingénieurs du BRGM.</li>
+          <li>Développement d'un outil de post-traitement en Python : découpage du maillage en sous-blocs afin de suivre l'endommagement et de le comparer bloc par bloc entre les deux méthodes.</li>
+          <li>Travail mené à l'interface entre les chercheurs du LMPS et les ingénieurs du BRGM.</li>
         </ul>
         <p class="resultat">Les deux méthodes sont complémentaires : les macro-éléments pour les évaluations globales rapides, les éléments finis pour l'analyse locale et la validation des modèles simplifiés. Article scientifique en cours de publication.</p>
         <div class="duo duo-moitie">
@@ -483,14 +483,14 @@
       </div>
       <div class="corps">
         <h3>Détecter les fissures dans la maçonnerie par deep learning</h3>
-        <p>L'inspection visuelle des ouvrages est longue et dépend de l'œil de l'expert. L'objectif : apprendre à un réseau de neurones à distinguer, sur une simple photo, un mur en briques fissuré d'un mur sain.</p>
+        <p>L'inspection visuelle des ouvrages est chronophage et repose entièrement sur l'expertise de l'inspecteur. L'objectif était d'entraîner un réseau de neurones à distinguer, à partir d'une simple photographie, un mur en maçonnerie fissuré d'un mur sain.</p>
         <ul>
           <li>Préparation d'un jeu de 856 images de murs en maçonnerie, réparties entre entraînement (600), validation (128) et test (128).</li>
           <li>Comparaison d'un perceptron multicouche et de réseaux convolutifs (CNN) sous PyTorch, avec réglage des hyperparamètres par recherche en grille.</li>
           <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) : précision, rappel, F1 et matrices de confusion.</li>
           <li>Analyse des filtres de convolution appris, dont certains réagissent à des motifs rectilignes proches des fissures.</li>
         </ul>
-        <p class="resultat">Sur les images de test, la meilleure architecture repère 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
+        <p class="resultat">Sur les images de test, la meilleure architecture détecte 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
         <div class="duo duo-large">
           <figure class="media" hidden>
             <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques : à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
@@ -519,10 +519,10 @@
       </div>
       <div class="corps">
         <h3>Expliquer les toitures végétalisées</h3>
-        <p>Les toitures végétalisées retiennent l'eau de pluie, isolent les bâtiments et rafraîchissent la ville. Encore faut-il comprendre comment elles fonctionnent, et à quelles conditions elles tiennent leurs promesses.</p>
+        <p>Les toitures végétalisées retiennent l'eau de pluie, isolent les bâtiments et rafraîchissent la ville. Encore faut-il en comprendre le fonctionnement et les conditions d'efficacité.</p>
         <ul>
-          <li>État de l'art, mémoire et leçon réalisés en licence à l'ENS Paris-Saclay, puis adaptés en ressource pour les enseignants.</li>
-          <li>Au programme : structure d'un toit végétalisé, rétention des eaux pluviales, apports thermiques et acoustiques, qualité de l'air, biodiversité et îlot de chaleur, mais aussi contraintes, coûts et pathologies.</li>
+          <li>Rédaction d'un état de l'art, d'un mémoire et d'une leçon en licence à l'ENS Paris-Saclay, ensuite adaptés en ressource pédagogique pour les enseignants.</li>
+          <li>Thèmes abordés : structure d'un toit végétalisé, rétention des eaux pluviales, apports thermiques et acoustiques, qualité de l'air, biodiversité et îlot de chaleur, mais aussi contraintes, coûts et pathologies.</li>
           <li>Ressource co-signée avec Raphaël Pelenc, auteur du cas d'application.</li>
         </ul>
         <p class="resultat">Publiée sur Eduscol STI, le portail pédagogique de l'Éducation nationale. <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/17800/17800-les-toitures-vegetalisees-des-alliees-pour-les-villes-de-demain-ensps.pdf" rel="noopener">Lire la ressource (PDF)</a></p>
@@ -537,7 +537,7 @@
 
     <h3 class="sous-titre">Autres projets</h3>
     <ul class="autres">
-      <li>Modélisation par éléments finis (Abaqus) d'un essai d'arrachement d'une barre d'acier dans le béton, pour étudier l'apport des nanotubes de carbone à l'adhérence : loi d'endommagement du béton, interface cohésive et géométrie adaptée pour éviter un biais de mesure. Une fois calibré, le modèle doit remplacer une partie des essais en laboratoire, longs et coûteux.<span>Projet de recherche, master 1, ENS Paris-Saclay, 2024</span></li>
+      <li>Modélisation par éléments finis (Abaqus) d'un essai d'arrachement d'une barre d'acier dans le béton, pour étudier l'apport des nanotubes de carbone à l'adhérence : loi d'endommagement du béton, interface cohésive et géométrie adaptée pour éviter un biais de mesure. Une fois calibré, ce modèle a vocation à se substituer à une partie des essais en laboratoire, longs et coûteux.<span>Projet de recherche, master 1, ENS Paris-Saclay, 2024</span></li>
       <li>Conception et fabrication d'instruments de musique en équipe, et analyse vibratoire d'une caisse claire.<span>Projet d'ingénierie, licence, ENS Paris-Saclay</span></li>
     </ul>
   </section>
@@ -545,7 +545,7 @@
   <!-- ================= PARCOURS ================= -->
   <section id="parcours" aria-labelledby="parcours-titre">
     <h2 id="parcours-titre">Parcours</h2>
-    <p class="intro">Une formation d'ingénieur en génie civil, complétée par l'eau, la ville et l'économie.</p>
+    <p class="intro">Une formation d'ingénieur en génie civil, enrichie d'une spécialisation dans l'eau, la ville et l'économie.</p>
     <ol class="parcours">
       <li><time>2025-2026</time><div><strong>École des Ponts ParisTech</strong><span>Diplôme d'ingénieur, départements Ville, Environnement, Transport et Économie, Gestion, Finance</span></div></li>
       <li><time>2024-2025</time><div><strong>CentraleSupélec et ENS Paris-Saclay</strong><span>Master 2 Génie civil, spécialité modélisation numérique</span></div></li>
@@ -558,7 +558,7 @@
   <!-- ================= ENGAGEMENTS ================= -->
   <section id="engagements" aria-labelledby="engagements-titre">
     <h2 id="engagements-titre">Engagements</h2>
-    <p class="intro">Organiser, coordonner, représenter : ce que j'ai appris en dehors des cours.</p>
+    <p class="intro">Organiser, coordonner, représenter : des compétences développées au-delà du cursus académique.</p>
     <div class="duo duo-egal">
       <figure class="media" hidden>
         <img src="images/gala-montage.jpg" alt="Montage de la scène et du matériel son et lumière dans l'atrium de l'ENS Paris-Saclay" onload="this.closest('figure').hidden=false">
@@ -594,7 +594,7 @@
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact" aria-labelledby="contact-titre">
     <h2 id="contact-titre">Contact</h2>
-    <p>Un projet, un poste ou une question sur l'un de ces travaux : écrivez-moi à <a href="mailto:paul.boullier@ens-paris-saclay.fr">paul.boullier@ens-paris-saclay.fr</a> ou retrouvez-moi sur <a href="https://www.linkedin.com/in/paul-boullier-73a86724a/" rel="noopener">LinkedIn</a>.</p>
+    <p>Pour toute proposition de poste ou de projet, ou pour toute question sur ces travaux, vous pouvez me contacter à <a href="mailto:paul.boullier@ens-paris-saclay.fr">paul.boullier@ens-paris-saclay.fr</a> ou sur <a href="https://www.linkedin.com/in/paul-boullier-73a86724a/" rel="noopener">LinkedIn</a>.</p>
   </section>
 
 </div>
