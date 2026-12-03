@@ -177,7 +177,7 @@
   }
   .corps { min-width: 0; }
   .corps > p, .corps > ul, .corps > h3 { max-width: var(--mesure); }
-  .corps > .duo, .corps > .media:not(.pleine):not(.doc) { max-width: var(--mesure); }
+  .corps > .duo, .corps > .refs, .corps > .media:not(.pleine):not(.doc) { max-width: var(--mesure); }
   .media.pleine a { display: block; }
   .carte-legende { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; gap: 0.75rem; align-items: start; }
   .carte-legende a { display: block; }
@@ -190,6 +190,10 @@
   .corps li { margin-bottom: 0.35rem; }
   .corps li::marker { color: var(--eau); }
   .resultat { border-left: 3px solid var(--eau); padding-left: 1rem; }
+  .refs { margin-top: 1.75rem; font-size: 0.84rem; line-height: 1.45; color: var(--encre-douce); }
+  .refs h4 { font-family: var(--titre); font-size: 0.85rem; font-weight: 650; color: var(--encre); margin: 0 0 0.45rem; }
+  .refs ul { list-style: none; padding: 0; margin: 0; }
+  .refs li { margin-bottom: 0.4rem; }
 
   .media { margin: 1.5rem 0 0; }
   .media.doc { max-width: 15rem; }
@@ -359,6 +363,15 @@
           <a href="images/setec-fiche-site.jpg" target="_blank" rel="noopener"><img src="images/setec-fiche-site.jpg" alt="Fiche d'un site, une cour d'école : surface, gisement, scores d'enjeux, de contraintes et d'opportunité, foncier et filière conseillée" onload="this.closest('figure').hidden=false"></a>
           <figcaption>Une fiche site, ici une cour d'école repérée comme cible prioritaire : gisement, scores, foncier et filière conseillée. Cliquez pour agrandir.</figcaption>
         </figure>
+        <div class="refs">
+          <h4>Références</h4>
+          <ul>
+            <li>Xie, E., Wang, W., Yu, Z. <i>et al.</i> (2021). SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers. <i>NeurIPS 34</i>. <a href="https://arxiv.org/abs/2105.15203" rel="noopener">arXiv:2105.15203</a></li>
+            <li>Gradel, O. (2024). La méthode EPODES (évaluation du potentiel de désimperméabilisation des sols). Fiche retour d'expérience n° 20, Cerema.</li>
+            <li>Le Guern, C. (2025). Désiville : où et comment désimperméabiliser les sols urbains ? Clés pour agir, ADEME.</li>
+            <li>IGN (2023). CoSIA, couverture du sol par intelligence artificielle : documentation technique. Institut national de l'information géographique et forestière.</li>
+          </ul>
+        </div>
       </div>
     </article>
 
@@ -396,9 +409,9 @@
         <h3>Protéger les églises de Morelos contre les séismes</h3>
         <p>Le séisme du 19 septembre 2017 a gravement endommagé les églises de l'État de Morelos. Un programme de recherche financé par l'État mexicain vise à préserver ce patrimoine face à un aléa sismique en hausse.</p>
         <ul>
-          <li>Relevés de terrain avec des chercheurs de l'université d'architecture de Morelos : inventaire des dégâts encore visibles, scanner laser 3D et drone. Travail mené en espagnol.</li>
+          <li>Relevés de terrain avec des chercheurs de l'université d'architecture de Morelos : inventaire des dégâts encore visibles, scanner laser 3D et drone.</li>
           <li>Préparation de l'essai sur table vibrante d'une maquette d'église à l'échelle 1:12, construite en briques de tepetate et chaux.</li>
-          <li>Construction du jumeau numérique de la maquette (géométrie et maillage sous AutoCAD), puis simulation sismique sous ANSYS avec un modèle de maçonnerie qui fissure.</li>
+          <li>Construction du jumeau numérique de la maquette (géométrie et maillage sous AutoCAD), puis simulation sismique sous ANSYS avec des éléments SOLID65, qui modélisent la fissuration en traction et l'écrasement en compression de la maçonnerie, à partir de propriétés mesurées sur des maçonneries de couvents du XVIe siècle.</li>
           <li>Modélisation d'un dispositif d'isolation entre la tour et le campanile : sous effort latéral, il dissipe l'énergie et évite l'effondrement du campanile.</li>
           <li>Recommandations : consolider en hiver, hors de la saison des pluies où la sismicité est la plus forte, et traiter en priorité les églises bâties sur les boues volcaniques du Popocatépetl.</li>
         </ul>
@@ -412,6 +425,14 @@
             <img src="images/clocher-jumeau.jpg" alt="Modèle numérique maillé de l'église, avec son dôme et son clocher" onload="this.closest('figure').hidden=false">
             <figcaption>Son jumeau numérique, maillé pour la simulation.</figcaption>
           </figure>
+        </div>
+        <div class="refs">
+          <h4>Références</h4>
+          <ul>
+            <li>Preciado, A., Santos, J. C., Silva, C. <i>et al.</i> (2020). Seismic damage and retrofitting identification in unreinforced masonry churches and bell towers by the September 19, 2017 (Mw = 7.1) Puebla-Morelos earthquake. <i>Engineering Failure Analysis</i>, 118.</li>
+            <li>Giordano, A., Mele, E., De Luca, A. (2002). Modelling of historical masonry structures: comparison of different approaches through a case study. <i>Engineering Structures</i>, 24, 1057-1069.</li>
+            <li>Costain, J. K., Bollinger, G. A. (2010). Research results in hydroseismicity from 1987 to 2009. <i>Bulletin of the Seismological Society of America</i>, 100(5A), 1841-1858.</li>
+          </ul>
         </div>
       </div>
     </article>
@@ -427,7 +448,7 @@
         <p>Pour évaluer la tenue des bâtiments en maçonnerie, les bureaux d'études utilisent des macro-éléments, rapides mais simplifiés. Avec la puissance de calcul actuelle, les éléments finis sont-ils devenus une meilleure option ?</p>
         <ul>
           <li>Construction d'un modèle éléments finis sous Cast3M avec une loi d'endommagement (Mazars) : calibration des paramètres matériau et étude de convergence du maillage.</li>
-          <li>Modèle macro-éléments équivalent sous Tremuri, sur la maison de Pavie, un cas de référence de la littérature, et confrontation avec des résultats publiés (OpenSees, comparatif de sept logiciels).</li>
+          <li>Modèle macro-éléments équivalent sous Tremuri, sur la maison de Pavia, un cas de référence de la littérature, et confrontation avec des résultats publiés (OpenSees, comparatif de sept logiciels).</li>
           <li>Outil Python de post-traitement : découpage du maillage en sous-blocs pour suivre l'endommagement et le comparer bloc par bloc entre les deux méthodes.</li>
           <li>Travail à l'interface entre les chercheurs du LMPS et les ingénieurs du BRGM.</li>
         </ul>
@@ -441,6 +462,15 @@
             <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6 cm de déplacement : fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
             <figcaption>… puis, à 1,6 cm, des fissures traversent le haut des portes et des fenêtres.</figcaption>
           </figure>
+        </div>
+        <div class="refs">
+          <h4>Références</h4>
+          <ul>
+            <li>Magenes, G., Calvi, G. M., Kingsley, G. R. (1995). Seismic testing of a full-scale, two-story masonry building: test procedure and measured experimental response. Université de Pavie. <a href="https://iris.unipv.it/handle/11571/468032" rel="noopener">Lien</a></li>
+            <li>Lagomarsino, S., Penna, A., Galasco, A., Cattari, S. (2013). TREMURI program: an equivalent frame model for the nonlinear seismic analysis of masonry buildings. <i>Engineering Structures</i>, 56, 1787-1799. <a href="https://doi.org/10.1016/j.engstruct.2013.08.002" rel="noopener">doi:10.1016/j.engstruct.2013.08.002</a></li>
+            <li>Manzini, C. F., Ottonelli, D., Degli Abbati, S., Marano, C., Cordasco, E. A. (2022). Modelling the seismic response of a 2-storey URM benchmark case study: comparison among different equivalent frame models. <i>Bulletin of Earthquake Engineering</i>, 20(4), 2045-2084. <a href="https://doi.org/10.1007/s10518-021-01173-2" rel="noopener">doi:10.1007/s10518-021-01173-2</a></li>
+            <li>Mazars, J. (1984). Application de la mécanique de l'endommagement au comportement non linéaire et à la rupture du béton de structure.</li>
+          </ul>
         </div>
       </div>
     </article>
@@ -470,6 +500,13 @@
             <img src="images/fissures-confusion.png" alt="Matrice de confusion : 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
             <figcaption>Matrice de confusion sur les images de test.</figcaption>
           </figure>
+        </div>
+        <div class="refs">
+          <h4>Références</h4>
+          <ul>
+            <li>Hallee, M. J. <i>et al.</i> (2021). Dataset for Crack Detection in Images of Masonry Using CNNs. <i>Sensors</i>. <a href="https://doi.org/10.5281/zenodo.5108846" rel="noopener">doi:10.5281/zenodo.5108846</a></li>
+            <li>Cha, Y.-J., Choi, W. (2017). Deep Learning-Based Crack Damage Detection Using Convolutional Neural Networks. <i>Computer-Aided Civil and Infrastructure Engineering</i>.</li>
+          </ul>
         </div>
       </div>
     </article>
