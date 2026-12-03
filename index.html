@@ -336,9 +336,9 @@
           <li>Analyse des méthodes et des offres existantes, puis cadrage de l'outil avec les équipes d'hydraulique urbaine.</li>
           <li>Classement de chaque pixel de 10 cm dans l'une de 20 classes qui croisent l'usage (toiture, chaussée, trottoir, parking, place…) et la perméabilité, à partir des orthophotos de l'IGN et du LiDAR HD.</li>
           <li>Segmentation sémantique (SegFormer) entraînée sur 100 tuiles que j'ai annotées à la main, complétée par des modules dédiés à l'eau, aux espaces verts et aux toitures.</li>
-          <li>Passage de la carte au plan d'action : repérage des sites publics désimperméabilisables, classement selon leur surface et leur opportunité, et une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
+          <li>Passage de la carte au plan d'action : repérage des sites désimperméabilisables (parkings, places, cours d'école), classement selon leur surface et leur opportunité, et une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
         </ul>
-        <p class="resultat">Évaluée sur 62 ha jamais vus à l'entraînement, la carte distingue surfaces perméables et imperméables pour 92,2 % des pixels, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et retrouve la surface imperméable totale à 1 % près. Sur le premier secteur étudié, l'outil a repéré 66 sites publics et 4,56 ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
+        <p class="resultat">Évaluée sur 62 ha jamais vus à l'entraînement, la carte distingue surfaces perméables et imperméables pour 92,2 % des pixels, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et retrouve la surface imperméable totale à 1 % près. Sur le premier secteur étudié, l'outil a repéré 108 sites et 5,79 ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
 
         <figure class="media pleine" hidden>
           <a href="images/setec-architecture.png" target="_blank" rel="noopener"><img src="images/setec-architecture.png" alt="Schéma de l'outil : orthophotos et hauteurs LiDAR, tuiles annotées en 20 classes, apprentissage SegFormer, modules dédiés eau, espaces verts et toitures, puis carte de classes" onload="this.closest('figure').hidden=false"></a>
@@ -352,12 +352,12 @@
           <figcaption>La carte des surfaces produite par l'outil : chaque pixel de 10 cm est classé dans l'une des 20 classes. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="media pleine" hidden>
-          <a href="images/setec-plan-sites.jpg" target="_blank" rel="noopener"><img src="images/setec-plan-sites.jpg" alt="Plan d'un secteur avec 66 sites publics numérotés selon leur rang : parkings, places, cours d'école, et le gisement désimperméabilisable total" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Le plan d'action : les sites publics d'un secteur, classés par surface et opportunité. Cliquez pour agrandir.</figcaption>
+          <a href="images/setec-plan-sites.jpg" target="_blank" rel="noopener"><img src="images/setec-plan-sites.jpg" alt="Plan d'un secteur avec 108 sites numérotés selon leur rang : parkings, places, cours d'école, et le gisement désimperméabilisable total" onload="this.closest('figure').hidden=false"></a>
+          <figcaption>Le plan d'action : les sites d'un secteur, classés par surface et opportunité. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="media pleine" hidden>
-          <a href="images/setec-fiche-site.jpg" target="_blank" rel="noopener"><img src="images/setec-fiche-site.jpg" alt="Fiche d'un site prioritaire, une cour d'école : surface, gisement, scores d'enjeux, de contraintes et d'opportunité, foncier et filière conseillée" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Une fiche site, ici une cour d'école repérée comme cible prioritaire. Cliquez pour agrandir.</figcaption>
+          <a href="images/setec-fiche-site.jpg" target="_blank" rel="noopener"><img src="images/setec-fiche-site.jpg" alt="Fiche d'un site, une cour d'école : surface, gisement, scores d'enjeux, de contraintes et d'opportunité, foncier et filière conseillée" onload="this.closest('figure').hidden=false"></a>
+          <figcaption>Une fiche site, ici une cour d'école repérée comme cible prioritaire : gisement, scores, foncier et filière conseillée. Cliquez pour agrandir.</figcaption>
         </figure>
       </div>
     </article>
