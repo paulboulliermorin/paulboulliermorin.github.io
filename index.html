@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paul Boullier – Projets d'ingénierie</title>
-<meta name="description" content="Portfolio de Paul Boullier, ingénieur ENS Paris-Saclay et École des Ponts ParisTech : Ingénieur IA et modélisation pour les infrastructures.">
+<meta name="description" content="Portfolio de Paul Boullier, ingénieur ENS Paris-Saclay et École des Ponts ParisTech, consacré à l'IA, à la modélisation et à l'aide à la décision pour l'ingénierie et la ville.">
 <meta property="og:title" content="Paul Boullier – Projets d'ingénierie">
-<meta property="og:description" content="IA, modélisation et aide à la décision : mes projets, de la segmentation d'images aériennes à la modélisation sismique.">
+<meta property="og:description" content="Mes projets en IA, modélisation et aide à la décision, de la segmentation d'images aériennes à la modélisation sismique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -308,7 +308,7 @@
 
     <figure class="mosaique" aria-label="Aperçu de trois projets">
       <a class="m-grand" href="#projet-setec">
-        <img src="images/setec-quartier-20-classes.jpg" alt="Carte d'un quartier où chaque surface est colorée selon sa classe : toitures, chaussées, trottoirs, stationnement, espaces verts">
+        <img src="images/setec-quartier-20-classes.jpg" alt="Carte d'un quartier où chaque surface est colorée selon sa classe (toitures, chaussées, trottoirs, stationnement, espaces verts)">
         <span>Surfaces d'un quartier classées automatiquement en 20 classes</span>
       </a>
       <a href="#projet-unam">
@@ -325,7 +325,7 @@
   <!-- ================= PROJETS ================= -->
   <section id="projets" aria-labelledby="projets-titre">
     <h2 id="projets-titre">Projets</h2>
-    <p class="intro">Six projets conduits en stage et en formation, de l'analyse d'images aériennes à la modélisation sismique. Chacun est présenté selon la même trame : la problématique initiale, les solutions que j'ai développées et les résultats obtenus.</p>
+    <p class="intro">Une sélection des projets que j'ai menés au cours de ma formation, qui témoignent de la diversité des sujets sur lesquels j'ai travaillé.</p>
 
     <!-- Projet 1 -->
     <article class="projet" id="projet-setec">
@@ -337,31 +337,31 @@
         <h3>Cartographier automatiquement les surfaces à désimperméabiliser</h3>
         <p>L'imperméabilisation des sols empêche l'infiltration des eaux pluviales, sature les réseaux d'assainissement et aggrave le risque d'inondation. Pour cibler leurs opérations de désimperméabilisation, les collectivités doivent disposer d'une connaissance fine de l'occupation de leurs sols et identifier les secteurs d'intervention prioritaires.</p>
         <ul>
-          <li>Analyse comparative des méthodes et des offres existantes, puis développement continu selon une démarche agile : versions successives de l'outil, affinées au gré des retours des équipes d'hydraulique urbaine.</li>
+          <li>Analyse comparative des méthodes et des offres existantes, puis développement continu selon une démarche agile, en versions successives affinées au gré des retours des équipes d'hydraulique urbaine.</li>
           <li>Classification au pixel (10 cm) en 20 classes qui croisent l'usage (toiture, chaussée, trottoir, parking, place…) et la perméabilité, à partir des orthophotos de l'IGN et du LiDAR HD.</li>
           <li>Segmentation sémantique (SegFormer) entraînée sur des orthophotos annotées manuellement, et complétée par des modules dédiés à l'eau, aux espaces verts et aux toitures.</li>
-          <li>De la cartographie au plan d'action : identification des sites désimperméabilisables (parkings, places, cours d'école), hiérarchisation selon leur surface et leur opportunité, et élaboration d'une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
+          <li>Passage de la cartographie au plan d'action, avec l'identification des sites désimperméabilisables (parkings, places, cours d'école), leur hiérarchisation selon leur surface et leur opportunité, et l'élaboration d'une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
         </ul>
         <p class="resultat">Évaluée sur 62 ha absents du jeu d'entraînement, la carte classe correctement 92,2 % des pixels entre surfaces perméables et imperméables, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et estime la surface imperméable totale à 1 % près. Sur le premier secteur étudié, l'outil a identifié 108 sites, représentant 5,79 ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
 
         <figure class="media pleine" hidden>
-          <a href="images/setec-architecture.png" target="_blank" rel="noopener"><img src="images/setec-architecture.png" alt="Schéma de l'outil : orthophotos et hauteurs LiDAR, tuiles annotées en 20 classes, apprentissage SegFormer, modules dédiés eau, espaces verts et toitures, puis carte de classes" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Fonctionnement de l'outil : des images aériennes et des tuiles annotées à la carte de 20 classes.</figcaption>
+          <a href="images/setec-architecture.png" target="_blank" rel="noopener"><img src="images/setec-architecture.png" alt="Schéma de l'outil, des orthophotos et hauteurs LiDAR à la carte de classes, en passant par les tuiles annotées en 20 classes, l'apprentissage SegFormer et les modules dédiés à l'eau, aux espaces verts et aux toitures" onload="this.closest('figure').hidden=false"></a>
+          <figcaption>Fonctionnement de l'outil, des images aériennes et des tuiles annotées jusqu'à la carte de 20 classes.</figcaption>
         </figure>
         <figure class="media pleine carte-classes" hidden>
           <div class="carte-legende">
             <a href="images/setec-quartier-20-classes.jpg" target="_blank" rel="noopener"><img src="images/setec-quartier-20-classes.jpg" alt="Carte d'un quartier où chaque surface est colorée selon l'une des 20 classes" onload="this.closest('figure').hidden=false"></a>
-            <img class="legende-img" src="images/setec-legende-20-classes.png" alt="Légende des 20 classes : toitures en pente, plates et végétalisées, chaussées, terre-pleins, pistes cyclables, sentiers piétons et parkings imperméables ou semi-perméables, eau, espaces verts, cimetières, terrains de sport, voies ferrées, places imperméables ou semi-perméables">
+            <img class="legende-img" src="images/setec-legende-20-classes.png" alt="Légende des 20 classes, parmi lesquelles toitures en pente, plates et végétalisées, chaussées, terre-pleins, pistes cyclables, sentiers piétons et parkings imperméables ou semi-perméables, eau, espaces verts, cimetières, terrains de sport, voies ferrées, places imperméables ou semi-perméables">
           </div>
-          <figcaption>La carte des surfaces produite par l'outil : chaque pixel de 10 cm est classé dans l'une des 20 classes. Cliquez pour agrandir.</figcaption>
+          <figcaption>La carte des surfaces produite par l'outil, où chaque pixel de 10 cm est classé dans l'une des 20 classes. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="media pleine" hidden>
-          <a href="images/setec-plan-sites.jpg" target="_blank" rel="noopener"><img src="images/setec-plan-sites.jpg" alt="Plan d'un secteur avec 108 sites numérotés selon leur rang : parkings, places, cours d'école, et le gisement désimperméabilisable total" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Le plan d'action : les sites d'un secteur, hiérarchisés selon leur surface et leur opportunité. Cliquez pour agrandir.</figcaption>
+          <a href="images/setec-plan-sites.jpg" target="_blank" rel="noopener"><img src="images/setec-plan-sites.jpg" alt="Plan d'un secteur avec 108 sites numérotés selon leur rang (parkings, places, cours d'école) et le gisement désimperméabilisable total" onload="this.closest('figure').hidden=false"></a>
+          <figcaption>Le plan d'action, qui hiérarchise les sites d'un secteur selon leur surface et leur opportunité. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="media pleine" hidden>
-          <a href="images/setec-fiche-site.jpg" target="_blank" rel="noopener"><img src="images/setec-fiche-site.jpg" alt="Fiche d'un site, une cour d'école : surface, gisement, scores d'enjeux, de contraintes et d'opportunité, foncier et filière conseillée" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Une fiche site, ici une cour d'école repérée comme cible prioritaire : gisement, scores, foncier et filière conseillée. Cliquez pour agrandir.</figcaption>
+          <a href="images/setec-fiche-site.jpg" target="_blank" rel="noopener"><img src="images/setec-fiche-site.jpg" alt="Fiche d'un site, une cour d'école, avec sa surface, son gisement, ses scores d'enjeux, de contraintes et d'opportunité, son foncier et la filière conseillée" onload="this.closest('figure').hidden=false"></a>
+          <figcaption>Une fiche site, ici pour une cour d'école repérée comme cible prioritaire, avec son gisement, ses scores, son foncier et la filière conseillée. Cliquez pour agrandir.</figcaption>
         </figure>
         <div class="refs">
           <h4>Références</h4>
@@ -387,14 +387,14 @@
         <ul>
           <li>État de l'art sur les enjeux et les typologies du pavillonnaire, enrichi par des entretiens avec l'OFB, l'ANAH, le PUCA et l'Institut de la transition foncière.</li>
           <li>Préconisations sur le contenu du dossier de candidature, reprises par le ministère dans le formulaire publié en avril 2026.</li>
-          <li>Conception d'un outil d'aide à la décision sous Excel : grille de saisie, calcul de 11 critères de fragilité et de 8 enjeux de mutation, fiche de synthèse pour le jury et comparateur de candidatures.</li>
-          <li>Démarche itérative : prototypage, tests sur le formulaire officiel en simulant deux candidatures communales (40 minutes pour candidater, 30 pour évaluer), améliorations successives et rédaction d'une notice d'utilisation.</li>
+          <li>Conception d'un outil d'aide à la décision sous Excel, comprenant une grille de saisie, le calcul de 11 critères de fragilité et de 8 enjeux de mutation, une fiche de synthèse pour le jury et un comparateur de candidatures.</li>
+          <li>Démarche itérative, du prototypage aux tests sur le formulaire officiel en simulant deux candidatures communales (40 minutes pour candidater, 30 pour évaluer), suivis d'améliorations successives et de la rédaction d'une notice d'utilisation.</li>
         </ul>
         <!-- Si l'outil a bien servi au comité technique après le 30 juin, remplace la phrase ci-dessous par : « Un outil utilisé par le comité technique pour départager les candidatures. » -->
         <p class="resultat">Un outil opérationnel destiné au comité technique du programme, livré pour la clôture des candidatures le 30 juin 2026.</p>
         <figure class="media" hidden>
-          <img src="images/mte-fiche-synthese.jpg" alt="Fiche de synthèse d'une candidature : radar des 11 critères de fragilité et histogramme des enjeux de mutation" onload="this.closest('figure').hidden=false">
-          <figcaption>La fiche de synthèse remise au jury, ici pour une candidature de test : radar des fragilités et enjeux prioritaires.</figcaption>
+          <img src="images/mte-fiche-synthese.jpg" alt="Fiche de synthèse d'une candidature, avec le radar des 11 critères de fragilité et l'histogramme des enjeux de mutation" onload="this.closest('figure').hidden=false">
+          <figcaption>La fiche de synthèse remise au jury, ici pour une candidature de test, avec le radar des fragilités et les enjeux prioritaires.</figcaption>
         </figure>
       </div>
     </article>
@@ -409,11 +409,11 @@
         <h3>Renforcer les églises de Morelos face au risque sismique</h3>
         <p>Le séisme du 19 septembre 2017 a gravement endommagé les églises de l'État de Morelos. Un programme de recherche financé par l'État mexicain vise à préserver ce patrimoine face à un aléa sismique en hausse.</p>
         <ul>
-          <li>Campagne de relevés de terrain menée avec des chercheurs de l'université d'architecture de Morelos : inventaire des désordres structurels, numérisation par scanner laser 3D et par drone.</li>
+          <li>Campagne de relevés de terrain menée avec des chercheurs de l'université d'architecture de Morelos, comprenant l'inventaire des désordres structurels et la numérisation par scanner laser 3D et par drone.</li>
           <li>Préparation de l'essai sur table vibrante d'une maquette d'église à l'échelle 1:12, construite en briques de tepetate et chaux.</li>
           <li>Construction du jumeau numérique de la maquette (géométrie et maillage sous AutoCAD), puis simulation sismique sous ANSYS avec des éléments SOLID65, qui modélisent la fissuration en traction et l'écrasement en compression de la maçonnerie, à partir de propriétés mesurées sur des maçonneries de couvents du XVIe siècle.</li>
-          <li>Modélisation d'un dispositif d'isolation entre la tour et le campanile : sous effort latéral, il dissipe l'énergie et évite l'effondrement du campanile.</li>
-          <li>Formulation de recommandations : programmer les travaux de consolidation en hiver, hors de la saison des pluies où la sismicité est la plus forte, et traiter en priorité les églises fondées sur les boues volcaniques du Popocatépetl.</li>
+          <li>Modélisation d'un dispositif d'isolation entre la tour et le campanile, qui dissipe l'énergie sous effort latéral et évite l'effondrement du campanile.</li>
+          <li>Recommandation de programmer les travaux de consolidation en hiver, hors de la saison des pluies où la sismicité est la plus forte, et de traiter en priorité les églises fondées sur les boues volcaniques du Popocatépetl.</li>
         </ul>
         <p class="resultat">Co-auteur de l'article <em>Seismic risk of church belfries</em>, publié dans <em>Architectural Heritage</em> en 2025.</p>
         <div class="duo">
@@ -447,19 +447,19 @@
         <h3>Comparer deux méthodes de modélisation dynamique de la maçonnerie</h3>
         <p>Pour évaluer la tenue des bâtiments en maçonnerie, les bureaux d'études utilisent des macro-éléments, rapides mais simplifiés. Les progrès de la puissance de calcul permettent-ils désormais de leur préférer les éléments finis ?</p>
         <ul>
-          <li>Construction d'un modèle éléments finis sous Cast3M avec une loi d'endommagement (Mazars) : calibration des paramètres matériau et étude de convergence du maillage.</li>
+          <li>Construction d'un modèle éléments finis sous Cast3M avec une loi d'endommagement (Mazars), incluant la calibration des paramètres matériau et une étude de convergence du maillage.</li>
           <li>Modèle macro-éléments équivalent sous Tremuri, sur la maison de Pavia, un cas de référence de la littérature, et confrontation avec des résultats publiés (OpenSees, comparatif de sept logiciels).</li>
-          <li>Développement d'un outil de post-traitement en Python : découpage du maillage en sous-blocs afin de suivre l'endommagement et de le comparer bloc par bloc entre les deux méthodes.</li>
+          <li>Développement d'un outil de post-traitement en Python qui découpe le maillage en sous-blocs, afin de suivre l'endommagement et de le comparer bloc par bloc entre les deux méthodes.</li>
           <li>Travail mené à l'interface entre les chercheurs du LMPS et les ingénieurs du BRGM.</li>
         </ul>
-        <p class="resultat">Les deux méthodes sont complémentaires : les macro-éléments pour les évaluations globales rapides, les éléments finis pour l'analyse locale et la validation des modèles simplifiés. Article scientifique en cours de publication.</p>
+        <p class="resultat">Les deux méthodes sont complémentaires, les macro-éléments se prêtant aux évaluations globales rapides et les éléments finis à l'analyse locale et à la validation des modèles simplifiés. Article scientifique en cours de publication.</p>
         <div class="duo duo-moitie">
           <figure class="media" hidden>
-            <img src="images/brgm-endommagement-1.png" alt="Carte d'endommagement de la façade pour 0,7 cm de déplacement : dommages entre les ouvertures" onload="this.closest('figure').hidden=false">
-            <figcaption>Endommagement de la façade sous Cast3M pour 0,7 cm de déplacement : il apparaît entre les ouvertures…</figcaption>
+            <img src="images/brgm-endommagement-1.png" alt="Carte d'endommagement de la façade pour 0,7 cm de déplacement, avec des dommages entre les ouvertures" onload="this.closest('figure').hidden=false">
+            <figcaption>Sous Cast3M, l'endommagement de la façade apparaît d'abord entre les ouvertures, pour 0,7 cm de déplacement…</figcaption>
           </figure>
           <figure class="media" hidden>
-            <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6 cm de déplacement : fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
+            <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6 cm de déplacement, avec des fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
             <figcaption>… puis, à 1,6 cm, des fissures traversent le haut des portes et des fenêtres.</figcaption>
           </figure>
         </div>
@@ -487,17 +487,17 @@
         <ul>
           <li>Préparation d'un jeu de 856 images de murs en maçonnerie, réparties entre entraînement (600), validation (128) et test (128).</li>
           <li>Comparaison d'un perceptron multicouche et de réseaux convolutifs (CNN) sous PyTorch, avec réglage des hyperparamètres par recherche en grille.</li>
-          <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) : précision, rappel, F1 et matrices de confusion.</li>
+          <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) en précision, rappel et F1, ainsi que par matrices de confusion.</li>
           <li>Analyse des filtres de convolution appris, dont certains réagissent à des motifs rectilignes proches des fissures.</li>
         </ul>
         <p class="resultat">Sur les images de test, la meilleure architecture détecte 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
         <div class="duo duo-large">
           <figure class="media" hidden>
-            <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques : à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
-            <figcaption>Un mur fissuré et un mur sain du jeu de données (images : Hallee et al., 2021).</figcaption>
+            <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques, à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
+            <figcaption>Un mur fissuré et un mur sain du jeu de données (images issues de Hallee et al., 2021).</figcaption>
           </figure>
           <figure class="media" hidden>
-            <img src="images/fissures-confusion.png" alt="Matrice de confusion : 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
+            <img src="images/fissures-confusion.png" alt="Matrice de confusion montrant 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
             <figcaption>Matrice de confusion sur les images de test.</figcaption>
           </figure>
         </div>
@@ -507,6 +507,35 @@
             <li>Hallee, M. J. <i>et al.</i> (2021). Dataset for Crack Detection in Images of Masonry Using CNNs. <i>Sensors</i>. <a href="https://doi.org/10.5281/zenodo.5108846" rel="noopener">doi:10.5281/zenodo.5108846</a></li>
             <li>Cha, Y.-J., Choi, W. (2017). Deep Learning-Based Crack Damage Detection Using Convolutional Neural Networks. <i>Computer-Aided Civil and Infrastructure Engineering</i>.</li>
           </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Projet chantier -->
+    <article class="projet" id="projet-chantier">
+      <div class="meta">
+        <p><strong>SNCF Réseau</strong>Visites de chantier, master 1, ENS Paris-Saclay, 2024</p>
+        <ul class="outils"><li>Méthodes de construction</li><li>Pilotage de chantier</li><li>Ferroviaire</li></ul>
+      </div>
+      <div class="corps">
+        <h3>Suivre un chantier d'interconnexion en gare de Bondy</h3>
+        <p>La gare de Bondy doit relier le RER E, le tramway T4 et la future ligne 15 du Grand Paris Express. Sa fréquentation devrait passer d'environ 20&nbsp;000 à 50&nbsp;000&nbsp;voyageurs par jour. Le chantier visité consistait à creuser un tunnel d'interconnexion sous les voies du tramway, sans en interrompre la circulation.</p>
+        <ul>
+          <li>Suivi du chantier auprès de SNCF Réseau, maître d'ouvrage et maître d'œuvre de l'infrastructure.</li>
+          <li>Étude des méthodes de construction employées, des parois moulées tirantées au tunnel en béton armé coulé par phases, et de leur adaptation à une voie en service, avec des pieux en micro-berlinoise forés pendant les interruptions nocturnes de circulation et un pont provisoire raccordé en une nuit.</li>
+          <li>Participation à une réunion d'interface, réunissant le maître d'ouvrage, l'OPC, l'architecte et les deux branches de la SNCF, puis à une réunion de chantier. Les échanges portaient sur la coordination des intervenants, les modifications demandées en cours de travaux, la sécurité à proximité des caténaires et la préparation d'une coupure de circulation de 48&nbsp;heures planifiée au quart d'heure.</li>
+          <li>Entretiens avec le pilote d'opération, le surveillant de travaux et le responsable du lot travaux sur leurs missions, du pilotage des marchés à la sécurité et au suivi quotidien de l'avancement.</li>
+        </ul>
+        <p class="resultat">Ces visites m'ont montré que la réussite d'un chantier tient autant à la maîtrise des interfaces entre acteurs et à l'anticipation des aléas qu'aux choix techniques.</p>
+        <div class="duo duo-moitie">
+          <figure class="media" hidden>
+            <img src="images/chantier-bondy-tunnel.jpg" alt="Coffrages des voiles du tunnel d'interconnexion mis en place à la grue sur roues, le long des voies" onload="this.closest('figure').hidden=false">
+            <figcaption>Coffrage des voiles du tunnel, mis en place à la grue sur roues le long des voies en service.</figcaption>
+          </figure>
+          <figure class="media" hidden>
+            <img src="images/chantier-bondy-pont-provisoire.jpg" alt="Voie provisoire posée sur un pont métallique au-dessus de la zone de travaux" onload="this.closest('figure').hidden=false">
+            <figcaption>Pont provisoire portant la voie du tramway au-dessus des travaux.</figcaption>
+          </figure>
         </div>
       </div>
     </article>
@@ -522,7 +551,7 @@
         <p>Les toitures végétalisées retiennent l'eau de pluie, isolent les bâtiments et rafraîchissent la ville. Encore faut-il en comprendre le fonctionnement et les conditions d'efficacité.</p>
         <ul>
           <li>Rédaction d'un état de l'art, d'un mémoire et d'une leçon en licence à l'ENS Paris-Saclay, ensuite adaptés en ressource pédagogique pour les enseignants.</li>
-          <li>Thèmes abordés : structure d'un toit végétalisé, rétention des eaux pluviales, apports thermiques et acoustiques, qualité de l'air, biodiversité et îlot de chaleur, mais aussi contraintes, coûts et pathologies.</li>
+          <li>Les thèmes abordés couvrent la structure d'un toit végétalisé, la rétention des eaux pluviales, les apports thermiques et acoustiques, la qualité de l'air, la biodiversité et l'îlot de chaleur, mais aussi les contraintes, les coûts et les pathologies.</li>
           <li>Ressource co-signée avec Raphaël Pelenc, auteur du cas d'application.</li>
         </ul>
         <p class="resultat">Publiée sur Eduscol STI, le portail pédagogique de l'Éducation nationale. <a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/17800/17800-les-toitures-vegetalisees-des-alliees-pour-les-villes-de-demain-ensps.pdf" rel="noopener">Lire la ressource (PDF)</a></p>
@@ -537,7 +566,7 @@
 
     <h3 class="sous-titre">Autres projets</h3>
     <ul class="autres">
-      <li>Modélisation par éléments finis (Abaqus) d'un essai d'arrachement d'une barre d'acier dans le béton, pour étudier l'apport des nanotubes de carbone à l'adhérence : loi d'endommagement du béton, interface cohésive et géométrie adaptée pour éviter un biais de mesure. Une fois calibré, ce modèle a vocation à se substituer à une partie des essais en laboratoire, longs et coûteux.<span>Projet de recherche, master 1, ENS Paris-Saclay, 2024</span></li>
+      <li>Modélisation par éléments finis (Abaqus) d'un essai d'arrachement d'une barre d'acier dans le béton, pour étudier l'apport des nanotubes de carbone à l'adhérence, avec une loi d'endommagement du béton, une interface cohésive et une géométrie adaptée pour éviter un biais de mesure. Une fois calibré, ce modèle a vocation à se substituer à une partie des essais en laboratoire, longs et coûteux.<span>Projet de recherche, master 1, ENS Paris-Saclay, 2024</span></li>
       <li>Conception et fabrication d'instruments de musique en équipe, et analyse vibratoire d'une caisse claire.<span>Projet d'ingénierie, licence, ENS Paris-Saclay</span></li>
     </ul>
   </section>
@@ -558,11 +587,11 @@
   <!-- ================= ENGAGEMENTS ================= -->
   <section id="engagements" aria-labelledby="engagements-titre">
     <h2 id="engagements-titre">Engagements</h2>
-    <p class="intro">Organiser, coordonner, représenter : des compétences développées au-delà du cursus académique.</p>
+    <p class="intro">Des compétences d'organisation, de coordination et de représentation, développées au-delà du cursus académique.</p>
     <div class="duo duo-egal">
       <figure class="media" hidden>
         <img src="images/gala-montage.jpg" alt="Montage de la scène et du matériel son et lumière dans l'atrium de l'ENS Paris-Saclay" onload="this.closest('figure').hidden=false">
-        <figcaption>Gala de l'ENS Paris-Saclay : le montage technique dans l'atrium…</figcaption>
+        <figcaption>Le montage technique du gala de l'ENS Paris-Saclay dans l'atrium…</figcaption>
       </figure>
       <figure class="media" hidden>
         <img src="images/gala-soiree.jpg" alt="Concert sur la scène du gala devant le public, dans l'atrium de l'ENS Paris-Saclay" onload="this.closest('figure').hidden=false">
@@ -572,7 +601,7 @@
     <ul class="engagements">
       <li>
         <h3>Gala de l'ENS Paris-Saclay</h3>
-        <p>Responsable technique au sein de l'équipe organisatrice : scène, sécurité, coordination des prestataires.</p>
+        <p>Responsable technique au sein de l'équipe organisatrice, en charge de la scène, de la sécurité et de la coordination des prestataires.</p>
         <p class="chiffres">1 200 participants, 90 k€ de budget, équipe de 8</p>
       </li>
       <li>
@@ -582,7 +611,7 @@
       </li>
       <li>
         <h3>Conseil d'administration de l'ENS Paris-Saclay</h3>
-        <p>Élu étudiant : représentation des étudiants et participation aux décisions stratégiques et budgétaires de l'école.</p>
+        <p>Élu étudiant, chargé de représenter les étudiants et de participer aux décisions stratégiques et budgétaires de l'école.</p>
       </li>
       <li>
         <h3>Club de rugby</h3>
