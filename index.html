@@ -341,29 +341,24 @@
       </div>
       <div class="corps">
         <h3>Cartographier automatiquement les surfaces à désimperméabiliser</h3>
-        <p>L'imperméabilisation des sols empêche l'infiltration des eaux pluviales, sature les réseaux d'assainissement et aggrave le risque d'inondation. Pour cibler leurs opérations de désimperméabilisation, les collectivités doivent disposer d'une connaissance fine de l'occupation de leurs sols et identifier les secteurs d'intervention prioritaires.</p>
+        <p>L'imperméabilisation des sols sature les réseaux d'assainissement et aggrave le risque d'inondation. Pour cibler leurs opérations de désimperméabilisation, les collectivités ont besoin d'une connaissance fine de l'occupation de leurs sols.</p>
         <ul>
           <li>Analyse comparative des méthodes et des offres existantes, puis développement continu selon une démarche agile, en versions successives affinées au gré des retours des équipes d'hydraulique urbaine.</li>
-          <li>Classification au pixel (10 cm) en 20 classes qui croisent l'usage (toiture, chaussée, trottoir, parking, place…) et la perméabilité, à partir des orthophotos de l'IGN et du LiDAR HD.</li>
-          <li>Segmentation sémantique (SegFormer) entraînée sur des orthophotos annotées manuellement, et complétée par des modules dédiés à l'eau, aux espaces verts et aux toitures.</li>
-          <li>Passage de la cartographie au plan d'action, avec l'identification des sites désimperméabilisables (parkings, places, cours d'école), leur hiérarchisation selon leur surface et leur opportunité, et l'élaboration d'une fiche par site (gisement, enjeux, contraintes, foncier, filière conseillée).</li>
+          <li>Classification au pixel (10&nbsp;cm) en 20 classes croisant l'usage et la perméabilité, par un modèle de segmentation sémantique (SegFormer) entraîné sur des orthophotos de l'IGN annotées et complété par le LiDAR HD.</li>
+          <li>Passage de la cartographie au plan d'action, avec l'identification et la hiérarchisation des sites désimperméabilisables (parkings, places, cours d'école) et une fiche par site.</li>
         </ul>
-        <p class="resultat">Évaluée sur 62 ha absents du jeu d'entraînement, la carte classe correctement 92,2 % des pixels entre surfaces perméables et imperméables, contre 87,7 % pour l'OCS GE et 87,6 % pour CoSIA, et estime la surface imperméable totale à 1 % près. Sur le premier secteur étudié, l'outil a identifié 108 sites, représentant 5,79 ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
+        <p class="resultat">Évaluée sur 62&nbsp;ha absents du jeu d'entraînement, la carte classe correctement 92,2&nbsp;% des pixels entre surfaces perméables et imperméables, contre 87,7&nbsp;% pour l'OCS GE et 87,6&nbsp;% pour CoSIA, et estime la surface imperméable totale à 1&nbsp;% près. Sur le premier secteur étudié, l'outil a identifié 108 sites, représentant 5,79&nbsp;ha désimperméabilisables. Il a été présenté à la direction du groupe.</p>
         <figure class="temoignage">
           <blockquote><p>« Au-delà de ses compétences techniques, Paul a fait preuve d'une réelle capacité à expliquer et à vulgariser son travail, facilitant ainsi l'appropriation des modules développés par les différents interlocuteurs du projet. […] Paul a par ailleurs dépassé les objectifs initiaux de son stage en développant plusieurs modules d'analyse complémentaires pour surmonter les difficultés rencontrées. […] Ces six mois de collaboration m'ont également permis d'apprécier d'autres de ses qualités essentielles : sa capacité à faire le lien entre expertise technique, enjeux opérationnels, communication et prise de décision. »</p></blockquote>
           <figcaption>Elisa Cabley Mechri, responsable d'affaires du pôle hydraulique urbaine, Setec Hydratec, maître de stage</figcaption>
         </figure>
 
-        <figure class="media pleine" hidden>
-          <a href="images/setec-architecture.png" target="_blank" rel="noopener"><img src="images/setec-architecture.png" alt="Schéma de l'outil, des orthophotos et hauteurs LiDAR à la carte de classes, en passant par les tuiles annotées en 20 classes, l'apprentissage SegFormer et les modules dédiés à l'eau, aux espaces verts et aux toitures" onload="this.closest('figure').hidden=false"></a>
-          <figcaption>Fonctionnement de l'outil, des images aériennes et des tuiles annotées jusqu'à la carte de 20 classes.</figcaption>
-        </figure>
         <figure class="media pleine carte-classes" hidden>
           <div class="carte-legende">
             <a href="images/setec-quartier-20-classes.jpg" target="_blank" rel="noopener"><img src="images/setec-quartier-20-classes.jpg" alt="Carte d'un quartier où chaque surface est colorée selon l'une des 20 classes" onload="this.closest('figure').hidden=false"></a>
             <img class="legende-img" src="images/setec-legende-20-classes.png" alt="Légende des 20 classes, parmi lesquelles toitures en pente, plates et végétalisées, chaussées, terre-pleins, pistes cyclables, sentiers piétons et parkings imperméables ou semi-perméables, eau, espaces verts, cimetières, terrains de sport, voies ferrées, places imperméables ou semi-perméables">
           </div>
-          <figcaption>La carte des surfaces produite par l'outil, où chaque pixel de 10 cm est classé dans l'une des 20 classes. Cliquez pour agrandir.</figcaption>
+          <figcaption>La carte des surfaces produite par l'outil, où chaque pixel de 10&nbsp;cm est classé dans l'une des 20 classes. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="media pleine" hidden>
           <a href="images/setec-plan-sites.jpg" target="_blank" rel="noopener"><img src="images/setec-plan-sites.jpg" alt="Plan d'un secteur avec 108 sites numérotés selon leur rang (parkings, places, cours d'école) et le gisement désimperméabilisable total" onload="this.closest('figure').hidden=false"></a>
@@ -465,12 +460,12 @@
         <p class="resultat">Les deux méthodes sont complémentaires, les macro-éléments se prêtant aux évaluations globales rapides et les éléments finis à l'analyse locale et à la validation des modèles simplifiés. Article scientifique en cours de publication.</p>
         <div class="duo duo-moitie">
           <figure class="media" hidden>
-            <img src="images/brgm-endommagement-1.png" alt="Carte d'endommagement de la façade pour 0,7 cm de déplacement, avec des dommages entre les ouvertures" onload="this.closest('figure').hidden=false">
-            <figcaption>Sous Cast3M, l'endommagement de la façade apparaît d'abord entre les ouvertures, pour 0,7 cm de déplacement…</figcaption>
+            <img src="images/brgm-endommagement-1.png" alt="Carte d'endommagement de la façade pour 0,7&nbsp;cm de déplacement, avec des dommages entre les ouvertures" onload="this.closest('figure').hidden=false">
+            <figcaption>Sous Cast3M, l'endommagement de la façade apparaît d'abord entre les ouvertures, pour 0,7&nbsp;cm de déplacement…</figcaption>
           </figure>
           <figure class="media" hidden>
-            <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6 cm de déplacement, avec des fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
-            <figcaption>… puis, à 1,6 cm, des fissures traversent le haut des portes et des fenêtres.</figcaption>
+            <img src="images/brgm-endommagement-2.png" alt="Carte d'endommagement de la façade pour 1,6&nbsp;cm de déplacement, avec des fissures traversant le haut des ouvertures" onload="this.closest('figure').hidden=false">
+            <figcaption>… puis, à 1,6&nbsp;cm, des fissures traversent le haut des portes et des fenêtres.</figcaption>
           </figure>
         </div>
         <div class="refs">
@@ -500,14 +495,14 @@
           <li>Évaluation de deux architectures publiées et pré-entraînées (Hallee et al., 2021) en précision, rappel et F1, ainsi que par matrices de confusion.</li>
           <li>Analyse des filtres de convolution appris, dont certains réagissent à des motifs rectilignes proches des fissures.</li>
         </ul>
-        <p class="resultat">Sur les images de test, la meilleure architecture détecte 95 % des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
+        <p class="resultat">Sur les images de test, la meilleure architecture détecte 95&nbsp;% des murs fissurés (F1 de 0,91), contre un F1 de 0,59 pour le perceptron.</p>
         <div class="duo duo-large">
           <figure class="media" hidden>
             <img src="images/fissures-exemples.jpg" alt="Deux images de murs en briques, à gauche avec une fissure, à droite sans fissure" onload="this.closest('figure').hidden=false">
             <figcaption>Un mur fissuré et un mur sain du jeu de données (images issues de Hallee et al., 2021).</figcaption>
           </figure>
           <figure class="media" hidden>
-            <img src="images/fissures-confusion.png" alt="Matrice de confusion montrant 95,2 % des murs fissurés et 84,2 % des murs sains correctement classés" onload="this.closest('figure').hidden=false">
+            <img src="images/fissures-confusion.png" alt="Matrice de confusion montrant 95,2&nbsp;% des murs fissurés et 84,2&nbsp;% des murs sains correctement classés" onload="this.closest('figure').hidden=false">
             <figcaption>Matrice de confusion sur les images de test.</figcaption>
           </figure>
         </div>
